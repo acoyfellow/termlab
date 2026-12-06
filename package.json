@@ -35,12 +35,12 @@
     "@xterm/xterm": "^6.0.0",
     "@xterm/xterm-beta": "npm:@xterm/xterm@6.1.0-beta.339",
     "auterm": "file:./vendor/auterm",
-    "cloudterm": "0.0.17",
+    "cloudterm": "0.0.19",
     "ferroterm": "file:./vendor/ferroterm",
-    "t3code-ghostty": "file:./vendor/t3code-ghostty",
     "ghostty-web": "^0.4.0",
     "hterm-umdjs": "^1.4.1",
     "hterm-upstream": "file:./vendor/hterm-upstream",
-    "restty": "0.3.0"
+    "restty": "0.3.0",
+    "t3code-ghostty": "file:./vendor/t3code-ghostty"
   }
 }

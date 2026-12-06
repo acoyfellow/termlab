@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T18:45:07.189Z",
+  "generatedAt": "2026-12-06T17:14:46.477Z",
   "screen": {
     "input": [
       "\u001b[1;32muser@box\u001b[0m:\u001b[1;34m~/proj\u001b[0m$ ls -la",
@@ -65,13 +65,13 @@
   "terminals": [
     {
       "id": "cloudterm",
-      "version": "0.0.17",
+      "version": "0.0.19",
       "canvas": false,
-      "domNodes": 108,
-      "htmlChars": 5760,
+      "domNodes": 100,
+      "htmlChars": 5501,
       "innerTextSample": "\"scrollback line 1\\nscrollback line 2\\nscrollback line 3\\nscrollback line 4\\nscrollback line 5\\nscrollback line 6\\nscrollback line 7\\nscrollback line 8\\nscrollback line 9\\nscrollback line 10\\nscrollback line 11\\nscrollback line 12\\nscrollback line 13\\nscrollback line 14\\nscrollback line 15\\nscrollback line 16\\nscrol\"",
-      "readableDomMs": 24.7,
-      "readableApiMs": 24.7,
+      "readableDomMs": 25.4,
+      "readableApiMs": 25.4,
       "reads": {
         "innerText": {
           "matched": 11,
@@ -86,8 +86,8 @@
           "missing": [
             "wide: 日本語テキスト and emoji: ok"
           ],
-          "tokens": 228,
-          "chars": 896
+          "tokens": 226,
+          "chars": 890
         },
         "api": {
           "matched": 11,
@@ -153,8 +153,8 @@
       "domNodes": 117,
       "htmlChars": 62553,
       "innerTextSample": "\"scrollback line 1\\nscrollback line 2\\nscrollback line 3\\nscrollback line 4\\nscrollback line 5\\nscrollback line 6\\nscrollback line 7\\nscrollback line 8\\nscrollback line 9\\nscrollback line 10\\nscrollback line 11\\nscrollback line 12\\nscrollback line 13\\nscrollback line 14\\nscrollback line 15\\nscrollback line 16\\nscrol\"",
-      "readableDomMs": 25.2,
-      "readableApiMs": 1.7,
+      "readableDomMs": 26.8,
+      "readableApiMs": 1.8,
       "reads": {
         "innerText": {
           "matched": 11,
@@ -351,8 +351,8 @@
       "domNodes": 119,
       "htmlChars": 11047,
       "innerTextSample": "\"scrollback line 0                                                                                                       \\nscrollback line 1                                                                                                       \\nscrollback line 2                                         \"",
-      "readableDomMs": 30.4,
-      "readableApiMs": 30.4,
+      "readableDomMs": 27.8,
+      "readableApiMs": 27.8,
       "reads": {
         "innerText": {
           "matched": 11,
@@ -440,8 +440,8 @@
       "domNodes": 120,
       "htmlChars": 11222,
       "innerTextSample": "\"scrollback line 0                                                                                                       \\nscrollback line 1                                                                                                       \\nscrollback line 2                                         \"",
-      "readableDomMs": 190.3,
-      "readableApiMs": 1.7,
+      "readableDomMs": 191.7,
+      "readableApiMs": 1.6,
       "reads": {
         "innerText": {
           "matched": 11,
@@ -530,7 +530,7 @@
       "htmlChars": 496,
       "innerTextSample": "\"\"",
       "readableDomMs": null,
-      "readableApiMs": 28.2,
+      "readableApiMs": 28.5,
       "reads": {
         "innerText": {
           "matched": 0,
@@ -636,8 +636,8 @@
       "domNodes": 116,
       "htmlChars": 63198,
       "innerTextSample": "\"scrollback line 1\\nscrollback line 2\\nscrollback line 3\\nscrollback line 4\\nscrollback line 5\\nscrollback line 6\\nscrollback line 7\\nscrollback line 8\\nscrollback line 9\\nscrollback line 10\\nscrollback line 11\\nscrollback line 12\\nscrollback line 13\\nscrollback line 14\\nscrollback line 15\\nscrollback line 16\\nscrol\"",
-      "readableDomMs": 25,
-      "readableApiMs": 1.7,
+      "readableDomMs": 26.2,
+      "readableApiMs": 2.2,
       "reads": {
         "innerText": {
           "matched": 11,
@@ -952,7 +952,7 @@
       "htmlChars": 1015,
       "innerTextSample": "\"\"",
       "readableDomMs": null,
-      "readableApiMs": 29.9,
+      "readableApiMs": 32.7,
       "reads": {
         "innerText": {
           "matched": 0,
@@ -1002,7 +1002,7 @@
           "chars": 896
         }
       },
-      "focusTarget": "textarea.t3-ghostty-input@98,450",
+      "focusTarget": "textarea.t3-ghostty-input@98,443",
       "input": {
         "passed": 8,
         "total": 8,
@@ -1059,7 +1059,7 @@
       "htmlChars": 812,
       "innerTextSample": "\"\"",
       "readableDomMs": null,
-      "readableApiMs": 0.9,
+      "readableApiMs": 1,
       "reads": {
         "innerText": {
           "matched": 0,
@@ -1164,7 +1164,7 @@
       "htmlChars": 319,
       "innerTextSample": "\"\"",
       "readableDomMs": null,
-      "readableApiMs": 6.1,
+      "readableApiMs": 6.6,
       "reads": {
         "innerText": {
           "matched": 0,
@@ -1269,7 +1269,7 @@
       "htmlChars": 244,
       "innerTextSample": "\"\"",
       "readableDomMs": null,
-      "readableApiMs": 2.1,
+      "readableApiMs": 2,
       "reads": {
         "innerText": {
           "matched": 0,

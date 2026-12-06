@@ -100,6 +100,60 @@ function buildPacedChunks(): string[] {
   return chunks;
 }
 
+function buildHalfblock60Hz(): string[] {
+  const chunks: string[] = [];
+  const frames = 30;
+  for (let f = 0; f < frames; f++) {
+    const parts: string[] = [];
+    if (f === 0) parts.push("\x1b[?1049h\x1b[?25l");
+    parts.push("\x1b[?2026h\x1b[H");
+    for (let r = 0; r < rows; r++) {
+      if (r > 0) parts.push("\r\n");
+      for (let c = 0; c < cols; c++) {
+        const u = (c * 3 + f * 7 + r * 5) & 255;
+        const v = (r * 9 + f * 11 + c * 2) & 255;
+        const w = (u ^ v ^ (f * 19)) & 255;
+        const b1 = (u + 64) & 255;
+        const b2 = (v + 96) & 255;
+        const b3 = (w + 128) & 255;
+        parts.push(`\x1b[38;2;${u};${v};${w};48;2;${b1};${b2};${b3}m▀`);
+      }
+      parts.push("\x1b[0m");
+    }
+    parts.push("\x1b[?2026l");
+    if (f === frames - 1) parts.push("\x1b[?25h\x1b[?1049l");
+    chunks.push(parts.join(""));
+  }
+  return chunks;
+}
+
+function buildShader60Hz(): string[] {
+  const glyphs = " .:-=+*#%@░▒▓█⠿⣷⣯⣟⣿";
+  const chunks: string[] = [];
+  const frames = 30;
+  for (let f = 0; f < frames; f++) {
+    const parts: string[] = [];
+    if (f === 0) parts.push("\x1b[?1049h\x1b[?25l");
+    parts.push("\x1b[?2026h\x1b[H");
+    for (let r = 0; r < rows; r++) {
+      if (r > 0) parts.push("\r\n");
+      for (let c = 0; c < cols; c++) {
+        const idx = (c * 5 + r * 7 + f * 13) & 255;
+        const ch = glyphs[idx % glyphs.length];
+        const red = (idx * 3) & 255;
+        const grn = ((idx * 5) + 70) & 255;
+        const blu = ((idx * 7) + 140) & 255;
+        parts.push(`\x1b[38;2;${red};${grn};${blu}m${ch}`);
+      }
+      parts.push("\x1b[0m");
+    }
+    parts.push("\x1b[?2026l");
+    if (f === frames - 1) parts.push("\x1b[?25h\x1b[?1049l");
+    chunks.push(parts.join(""));
+  }
+  return chunks;
+}
+
 export const workloads: Record<string, WorkloadDef> = {
   "scroll-flood": {
     id: "scroll-flood",
@@ -158,5 +212,23 @@ export const workloads: Record<string, WorkloadDef> = {
     input: "",
     chunks: buildPacedChunks(),
     marker: "END-PACED",
+  },
+  "halfblock-60hz": {
+    id: "halfblock-60hz",
+    label: "Half-block 60 Hz",
+    description: "30 rAF frames of 120×40 24-bit fg+bg half-block (▀) pixels (144,000 unique truecolor cells)",
+    kind: "paced",
+    input: "",
+    chunks: buildHalfblock60Hz(),
+    marker: "END-HALFBLOCK",
+  },
+  "shader-60hz": {
+    id: "shader-60hz",
+    label: "Mixed shader 60 Hz",
+    description: "30 rAF frames of 120×40 24-bit mixed ASCII/braille/block shader glyphs (no half-block strip shortcut)",
+    kind: "paced",
+    input: "",
+    chunks: buildShader60Hz(),
+    marker: "END-SHADER",
   },
 };

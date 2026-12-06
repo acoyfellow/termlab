@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T18:39:32.114Z",
+  "generatedAt": "2026-12-06T17:08:38.145Z",
   "browser": "Google Chrome for Testing 159.0.8154.6",
   "cases": [
     {
@@ -46,7 +46,7 @@
   "terminals": [
     {
       "id": "cloudterm",
-      "version": "0.0.17",
+      "version": "0.0.19",
       "passed": 10,
       "total": 10,
       "failed": [],
@@ -81,11 +81,11 @@
         },
         "native-selection": {
           "pass": true,
-          "detail": "\"SELECT-ME-42\""
+          "detail": "\"SELECT-ME-42\\n\""
         },
         "scrollback-stay": {
           "pass": true,
-          "detail": "top 4697->4297 vpY null->null last \"scroll-row-299\"->\"scroll-row-257\""
+          "detail": "top 4697->4297 vpY null->null last \"scroll-row-299\"->\"scroll-row-299\""
         },
         "click-focus-ctrl-c": {
           "pass": true,

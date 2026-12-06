@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-26T19:10:30.395Z",
-  "rounds": 5,
+  "generatedAt": "2026-12-06T17:39:20.193Z",
+  "rounds": 3,
   "browser": "Google Chrome for Testing 159.0.8154.6",
   "gpu": "hardware GPU, ANGLE Metal (Apple M4 Pro)",
   "machine": "Apple M4 Pro, darwin",
@@ -13,7 +13,9 @@
     "tui-session": "400 frames of alt-screen TUI with sync output (?2026), box borders, truecolor, CSI H/K",
     "unicode-truecolor": "25,000 lines of CJK wide chars, accents, emoji, box drawing and 24-bit color",
     "resize-reflow": "2,000 wrapped 180-char lines across 5 viewport resizes (120→80→60→120→90→120)",
-    "paced-stream": "60 frames of live colored+Unicode output (1 chunk per rAF, ~250 KB total)"
+    "paced-stream": "60 frames of live colored+Unicode output (1 chunk per rAF, ~250 KB total)",
+    "halfblock-60hz": "30 rAF frames of 120×40 24-bit fg+bg half-block (▀) pixels (144,000 unique truecolor cells)",
+    "shader-60hz": "30 rAF frames of 120×40 24-bit mixed ASCII/braille/block shader glyphs (no half-block strip shortcut)"
   },
   "workloadLabels": {
     "scroll-flood": "Scroll flood",
@@ -22,7 +24,9 @@
     "tui-session": "TUI session",
     "unicode-truecolor": "Unicode + truecolor",
     "resize-reflow": "Resize + reflow",
-    "paced-stream": "Paced stream"
+    "paced-stream": "Paced stream",
+    "halfblock-60hz": "Half-block 60 Hz",
+    "shader-60hz": "Mixed shader 60 Hz"
   },
   "workloadKinds": {
     "scroll-flood": "burst",
@@ -31,44 +35,44 @@
     "tui-session": "burst",
     "unicode-truecolor": "burst",
     "resize-reflow": "resize",
-    "paced-stream": "paced"
+    "paced-stream": "paced",
+    "halfblock-60hz": "paced",
+    "shader-60hz": "paced"
   },
   "terminals": [
     {
       "id": "cloudterm",
-      "version": "0.0.17",
+      "version": "0.0.19",
       "probe": "dom",
       "grid": "120x40",
       "timings": {
         "scroll-flood": {
-          "medianMs": 55,
+          "medianMs": 52,
           "samplesMs": [
-            55,
-            53,
+            66,
             52,
-            55,
-            55
+            51
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 35.69,
-            "minMs": 30.97,
-            "maxMs": 39.65
+            "medianMs": 32.29,
+            "minMs": 31.55,
+            "maxMs": 33.17
           },
           "scriptMs": {
-            "medianMs": 0.66,
-            "minMs": 0.57,
-            "maxMs": 0.97
+            "medianMs": 0.52,
+            "minMs": 0.49,
+            "maxMs": 0.52
           },
           "styleLayoutMs": {
-            "medianMs": 0.43,
+            "medianMs": 0.44,
             "minMs": 0.39,
-            "maxMs": 0.6
+            "maxMs": 0.45
           },
           "paintMs": {
-            "medianMs": 0.95,
-            "minMs": 0.85,
-            "maxMs": 1.34
+            "medianMs": 0.61,
+            "minMs": 0.59,
+            "maxMs": 0.64
           },
           "frames": {
             "medianMs": 5,
@@ -76,40 +80,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 35.22,
-            "minMs": 30.4,
-            "maxMs": 38.95
+            "medianMs": 31.89,
+            "minMs": 31.14,
+            "maxMs": 32.66
           }
         },
         "full-redraw": {
-          "medianMs": 41,
+          "medianMs": 51,
           "samplesMs": [
             51,
-            41,
-            50,
-            37,
-            39
+            51,
+            51
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 20.16,
-            "minMs": 19.08,
-            "maxMs": 21.7
+            "medianMs": 19.42,
+            "minMs": 19.22,
+            "maxMs": 19.83
           },
           "scriptMs": {
-            "medianMs": 0.44,
-            "minMs": 0.41,
-            "maxMs": 0.45
+            "medianMs": 0.46,
+            "minMs": 0.44,
+            "maxMs": 0.48
           },
           "styleLayoutMs": {
             "medianMs": 0.29,
-            "minMs": 0.27,
-            "maxMs": 0.32
+            "minMs": 0.28,
+            "maxMs": 0.3
           },
           "paintMs": {
-            "medianMs": 0.63,
-            "minMs": 0.6,
-            "maxMs": 0.69
+            "medianMs": 0.56,
+            "minMs": 0.55,
+            "maxMs": 0.58
           },
           "frames": {
             "medianMs": 5,
@@ -117,122 +119,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 19.64,
-            "minMs": 18.61,
-            "maxMs": 21.26
+            "medianMs": 19.02,
+            "minMs": 18.7,
+            "maxMs": 19.34
           }
         },
         "sgr-tokens": {
-          "medianMs": 50,
+          "medianMs": 51,
           "samplesMs": [
-            50,
-            50,
-            50,
-            50,
-            54
-          ],
-          "failures": 0,
-          "cpuMs": {
-            "medianMs": 26.8,
-            "minMs": 24.93,
-            "maxMs": 29.69
-          },
-          "scriptMs": {
-            "medianMs": 2.09,
-            "minMs": 2.07,
-            "maxMs": 3.11
-          },
-          "styleLayoutMs": {
-            "medianMs": 2.95,
-            "minMs": 2.83,
-            "maxMs": 4.12
-          },
-          "paintMs": {
-            "medianMs": 3.79,
-            "minMs": 3.55,
-            "maxMs": 4.6
-          },
-          "frames": {
-            "medianMs": 5,
-            "minMs": 5,
-            "maxMs": 5
-          },
-          "longestTaskMs": {
-            "medianMs": 26.07,
-            "minMs": 24.35,
-            "maxMs": 28.84
-          }
-        },
-        "tui-session": {
-          "medianMs": 52,
-          "samplesMs": [
-            50,
             52,
-            50,
-            55,
-            55
+            51,
+            51
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 29.6,
-            "minMs": 29.17,
-            "maxMs": 31.19
+            "medianMs": 23.68,
+            "minMs": 23.14,
+            "maxMs": 24.09
           },
           "scriptMs": {
-            "medianMs": 0.31,
-            "minMs": 0.28,
-            "maxMs": 0.38
+            "medianMs": 2.12,
+            "minMs": 2,
+            "maxMs": 2.14
           },
           "styleLayoutMs": {
-            "medianMs": 0.14,
-            "minMs": 0.13,
-            "maxMs": 0.15
-          },
-          "paintMs": {
-            "medianMs": 0.46,
-            "minMs": 0.41,
-            "maxMs": 0.48
-          },
-          "frames": {
-            "medianMs": 5,
-            "minMs": 5,
-            "maxMs": 5
-          },
-          "longestTaskMs": {
-            "medianMs": 29.29,
-            "minMs": 28.65,
-            "maxMs": 30.73
-          }
-        },
-        "unicode-truecolor": {
-          "medianMs": 84,
-          "samplesMs": [
-            84,
-            83,
-            83,
-            88,
-            88
-          ],
-          "failures": 0,
-          "cpuMs": {
-            "medianMs": 59.21,
-            "minMs": 59.15,
-            "maxMs": 72.51
-          },
-          "scriptMs": {
-            "medianMs": 1.29,
-            "minMs": 1.27,
-            "maxMs": 2.15
-          },
-          "styleLayoutMs": {
-            "medianMs": 9.56,
-            "minMs": 9.48,
-            "maxMs": 14.82
+            "medianMs": 2.68,
+            "minMs": 2.55,
+            "maxMs": 2.7
           },
           "paintMs": {
             "medianMs": 2.43,
-            "minMs": 2.25,
-            "maxMs": 3.85
+            "minMs": 2.43,
+            "maxMs": 2.5
           },
           "frames": {
             "medianMs": 5,
@@ -240,108 +158,266 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 58.54,
-            "minMs": 58.45,
-            "maxMs": 71.21
+            "medianMs": 23.26,
+            "minMs": 22.82,
+            "maxMs": 23.71
           }
         },
-        "resize-reflow": {
-          "medianMs": 122,
+        "tui-session": {
+          "medianMs": 51,
           "samplesMs": [
-            122,
-            118,
-            123,
-            123,
-            121
+            51,
+            52,
+            51
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 30.18,
-            "minMs": 27.41,
-            "maxMs": 35.04
+            "medianMs": 22.4,
+            "minMs": 22.11,
+            "maxMs": 22.61
           },
           "scriptMs": {
-            "medianMs": 0.47,
-            "minMs": 0.35,
-            "maxMs": 0.64
+            "medianMs": 0.38,
+            "minMs": 0.37,
+            "maxMs": 0.42
           },
           "styleLayoutMs": {
-            "medianMs": 2.76,
-            "minMs": 2.35,
-            "maxMs": 3.44
+            "medianMs": 0.14,
+            "minMs": 0.14,
+            "maxMs": 0.17
           },
           "paintMs": {
-            "medianMs": 3.07,
-            "minMs": 2.78,
-            "maxMs": 3.89
+            "medianMs": 0.4,
+            "minMs": 0.4,
+            "maxMs": 0.44
           },
           "frames": {
-            "medianMs": 10,
-            "minMs": 10,
-            "maxMs": 10
+            "medianMs": 5,
+            "minMs": 5,
+            "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 8.3,
-            "minMs": 7.81,
-            "maxMs": 11.96
+            "medianMs": 21.97,
+            "minMs": 21.84,
+            "maxMs": 22.19
+          }
+        },
+        "unicode-truecolor": {
+          "medianMs": 68,
+          "samplesMs": [
+            67,
+            68,
+            68
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 39.25,
+            "minMs": 37.32,
+            "maxMs": 39.49
+          },
+          "scriptMs": {
+            "medianMs": 0.9,
+            "minMs": 0.88,
+            "maxMs": 0.94
+          },
+          "styleLayoutMs": {
+            "medianMs": 10.49,
+            "minMs": 9.14,
+            "maxMs": 10.99
+          },
+          "paintMs": {
+            "medianMs": 1.57,
+            "minMs": 1.5,
+            "maxMs": 1.57
+          },
+          "frames": {
+            "medianMs": 5,
+            "minMs": 5,
+            "maxMs": 5
+          },
+          "longestTaskMs": {
+            "medianMs": 38.91,
+            "minMs": 36.87,
+            "maxMs": 39.01
+          }
+        },
+        "resize-reflow": {
+          "medianMs": 118,
+          "samplesMs": [
+            119,
+            118,
+            117
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 27.64,
+            "minMs": 27.16,
+            "maxMs": 28.35
+          },
+          "scriptMs": {
+            "medianMs": 0.32,
+            "minMs": 0.27,
+            "maxMs": 0.34
+          },
+          "styleLayoutMs": {
+            "medianMs": 2.59,
+            "minMs": 2.34,
+            "maxMs": 2.63
+          },
+          "paintMs": {
+            "medianMs": 1.87,
+            "minMs": 1.82,
+            "maxMs": 1.96
+          },
+          "frames": {
+            "medianMs": 11,
+            "minMs": 11,
+            "maxMs": 11
+          },
+          "longestTaskMs": {
+            "medianMs": 8.31,
+            "minMs": 8.06,
+            "maxMs": 8.52
           }
         },
         "paced-stream": {
           "medianMs": 1034,
           "samplesMs": [
-            1033,
-            1033,
             1034,
-            1050,
-            1039
+            1035,
+            1034
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 109.49,
-            "minMs": 108.48,
-            "maxMs": 129.7
+            "medianMs": 72,
+            "minMs": 70.5,
+            "maxMs": 76.57
           },
           "scriptMs": {
-            "medianMs": 24.41,
-            "minMs": 22.76,
-            "maxMs": 29.85
+            "medianMs": 11.13,
+            "minMs": 10.4,
+            "maxMs": 11.3
           },
           "styleLayoutMs": {
-            "medianMs": 36.19,
-            "minMs": 35.34,
-            "maxMs": 43.3
+            "medianMs": 25.74,
+            "minMs": 24.6,
+            "maxMs": 26.85
           },
           "paintMs": {
-            "medianMs": 48.41,
-            "minMs": 47.07,
-            "maxMs": 52.67
+            "medianMs": 27.7,
+            "minMs": 27.51,
+            "maxMs": 29.75
           },
           "frames": {
-            "medianMs": 124,
-            "minMs": 124,
-            "maxMs": 124
+            "medianMs": 125,
+            "minMs": 125,
+            "maxMs": 125
           },
           "longestTaskMs": {
-            "medianMs": 10.43,
-            "minMs": 9.15,
-            "maxMs": 14.41
+            "medianMs": 10.29,
+            "minMs": 10.07,
+            "maxMs": 10.85
           },
           "p95FrameMs": 17.5,
+          "droppedFrames": 0
+        },
+        "halfblock-60hz": {
+          "medianMs": 535,
+          "samplesMs": [
+            536,
+            535,
+            535
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 143.17,
+            "minMs": 139.17,
+            "maxMs": 144.34
+          },
+          "scriptMs": {
+            "medianMs": 48.31,
+            "minMs": 47.28,
+            "maxMs": 48.76
+          },
+          "styleLayoutMs": {
+            "medianMs": 16.86,
+            "minMs": 16.12,
+            "maxMs": 16.97
+          },
+          "paintMs": {
+            "medianMs": 59.25,
+            "minMs": 57.37,
+            "maxMs": 60.32
+          },
+          "frames": {
+            "medianMs": 65,
+            "minMs": 65,
+            "maxMs": 65
+          },
+          "longestTaskMs": {
+            "medianMs": 8.46,
+            "minMs": 8.2,
+            "maxMs": 8.52
+          },
+          "p95FrameMs": 17.4,
+          "droppedFrames": 0
+        },
+        "shader-60hz": {
+          "medianMs": 551,
+          "samplesMs": [
+            551,
+            551,
+            551
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 349.03,
+            "minMs": 345.95,
+            "maxMs": 359.05
+          },
+          "scriptMs": {
+            "medianMs": 72.71,
+            "minMs": 70.92,
+            "maxMs": 76.23
+          },
+          "styleLayoutMs": {
+            "medianMs": 160.24,
+            "minMs": 159.8,
+            "maxMs": 163.05
+          },
+          "paintMs": {
+            "medianMs": 134.86,
+            "minMs": 134.74,
+            "maxMs": 139.05
+          },
+          "frames": {
+            "medianMs": 65,
+            "minMs": 65,
+            "maxMs": 65
+          },
+          "longestTaskMs": {
+            "medianMs": 20.12,
+            "minMs": 19.44,
+            "maxMs": 20.36
+          },
+          "p95FrameMs": 17.6,
           "droppedFrames": 0
         }
       },
       "traceOverheadPct": {
-        "scroll-flood": 4.2,
-        "full-redraw": 24.8,
-        "sgr-tokens": 1.2,
-        "tui-session": 2.5,
-        "unicode-truecolor": 8,
-        "resize-reflow": 0.4,
-        "paced-stream": 0.5
+        "scroll-flood": 18.4,
+        "full-redraw": -11.8,
+        "sgr-tokens": -9.3,
+        "tui-session": -12.9,
+        "unicode-truecolor": -11.1,
+        "resize-reflow": -3,
+        "paced-stream": -0.4,
+        "halfblock-60hz": -0.6,
+        "shader-60hz": -1
       },
-      "mountMs": 12,
-      "heapMB": 59,
-      "gzipBytes": 31733,
+      "mountMs": 13,
+      "heapMB": 82,
+      "gzipBytes": 36898,
       "textInDom": true,
       "canvas": false,
       "renderer": null,
@@ -354,280 +430,266 @@
       "grid": "120x40",
       "timings": {
         "scroll-flood": {
-          "medianMs": 149,
+          "medianMs": 151,
           "samplesMs": [
-            135,
-            149,
-            135,
-            149,
-            149
+            168,
+            151,
+            151
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 127.48,
-            "minMs": 115.02,
-            "maxMs": 148.42
+            "medianMs": 120.14,
+            "minMs": 119.86,
+            "maxMs": 122.19
           },
           "scriptMs": {
-            "medianMs": 118.05,
-            "minMs": 107.8,
-            "maxMs": 136.49
+            "medianMs": 111.73,
+            "minMs": 111.7,
+            "maxMs": 113.75
           },
           "styleLayoutMs": {
-            "medianMs": 4.69,
-            "minMs": 3.75,
-            "maxMs": 6.04
+            "medianMs": 4.13,
+            "minMs": 4.12,
+            "maxMs": 4.16
           },
           "paintMs": {
-            "medianMs": 3.43,
-            "minMs": 2.69,
-            "maxMs": 4.21
+            "medianMs": 2.96,
+            "minMs": 2.94,
+            "maxMs": 3.01
           },
           "frames": {
-            "medianMs": 22,
+            "medianMs": 20,
             "minMs": 20,
-            "maxMs": 24
+            "maxMs": 20
           },
           "longestTaskMs": {
-            "medianMs": 12.55,
-            "minMs": 12.39,
-            "maxMs": 12.6
+            "medianMs": 12.54,
+            "minMs": 12.41,
+            "maxMs": 12.69
           }
         },
         "full-redraw": {
-          "medianMs": 100,
+          "medianMs": 101,
           "samplesMs": [
-            89,
             101,
-            100,
-            100,
-            89
+            102,
+            100
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 58.02,
-            "minMs": 57.01,
-            "maxMs": 65.13
+            "medianMs": 59.5,
+            "minMs": 58.81,
+            "maxMs": 60.89
           },
           "scriptMs": {
-            "medianMs": 54.09,
-            "minMs": 52.93,
-            "maxMs": 60.88
+            "medianMs": 55.03,
+            "minMs": 54.21,
+            "maxMs": 56.17
           },
           "styleLayoutMs": {
-            "medianMs": 2.05,
-            "minMs": 1.93,
-            "maxMs": 2.22
+            "medianMs": 2.04,
+            "minMs": 1.97,
+            "maxMs": 2.06
           },
           "paintMs": {
-            "medianMs": 1.72,
-            "minMs": 1.65,
-            "maxMs": 1.76
+            "medianMs": 1.77,
+            "minMs": 1.68,
+            "maxMs": 1.78
           },
           "frames": {
             "medianMs": 8,
             "minMs": 8,
-            "maxMs": 9
+            "maxMs": 8
           },
           "longestTaskMs": {
-            "medianMs": 12.1,
-            "minMs": 12.05,
-            "maxMs": 12.17
+            "medianMs": 12.13,
+            "minMs": 12.08,
+            "maxMs": 12.21
           }
         },
         "sgr-tokens": {
-          "medianMs": 66,
+          "medianMs": 68,
           "samplesMs": [
-            66,
-            67,
-            66,
             68,
-            66
+            68,
+            92
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 70.12,
-            "minMs": 61.45,
-            "maxMs": 79.11
+            "medianMs": 78.83,
+            "minMs": 76.95,
+            "maxMs": 79.95
           },
           "scriptMs": {
-            "medianMs": 48.28,
-            "minMs": 44.31,
-            "maxMs": 50.44
+            "medianMs": 50.86,
+            "minMs": 50.03,
+            "maxMs": 51.86
           },
           "styleLayoutMs": {
-            "medianMs": 18.92,
-            "minMs": 16.29,
-            "maxMs": 24.06
+            "medianMs": 23.6,
+            "minMs": 23.05,
+            "maxMs": 24.2
           },
           "paintMs": {
-            "medianMs": 10.72,
-            "minMs": 8.68,
-            "maxMs": 14.63
+            "medianMs": 14,
+            "minMs": 13.65,
+            "maxMs": 14.38
           },
           "frames": {
-            "medianMs": 8,
-            "minMs": 8,
+            "medianMs": 10,
+            "minMs": 10,
             "maxMs": 10
           },
           "longestTaskMs": {
-            "medianMs": 17.33,
-            "minMs": 16.14,
-            "maxMs": 18.68
+            "medianMs": 17.41,
+            "minMs": 16.57,
+            "maxMs": 17.42
           }
         },
         "tui-session": {
           "medianMs": 68,
           "samplesMs": [
-            66,
+            67,
             68,
-            68,
-            72,
-            67
+            68
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 37.23,
-            "minMs": 35.54,
-            "maxMs": 38.43
+            "medianMs": 38.93,
+            "minMs": 38.72,
+            "maxMs": 39.14
           },
           "scriptMs": {
-            "medianMs": 34.35,
-            "minMs": 33.09,
-            "maxMs": 35.33
+            "medianMs": 35.81,
+            "minMs": 35.48,
+            "maxMs": 35.9
           },
           "styleLayoutMs": {
-            "medianMs": 3.25,
-            "minMs": 2.95,
-            "maxMs": 3.56
+            "medianMs": 3.61,
+            "minMs": 3.54,
+            "maxMs": 3.67
           },
           "paintMs": {
-            "medianMs": 1.94,
-            "minMs": 1.72,
+            "medianMs": 2.26,
+            "minMs": 2.24,
             "maxMs": 2.27
           },
           "frames": {
-            "medianMs": 8,
-            "minMs": 8,
+            "medianMs": 9,
+            "minMs": 9,
             "maxMs": 9
           },
           "longestTaskMs": {
-            "medianMs": 12.11,
-            "minMs": 12.07,
-            "maxMs": 12.2
+            "medianMs": 12.13,
+            "minMs": 12.12,
+            "maxMs": 12.16
           }
         },
         "unicode-truecolor": {
-          "medianMs": 84,
+          "medianMs": 85,
           "samplesMs": [
-            82,
-            84,
-            82,
-            89,
-            87
+            85,
+            86,
+            85
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 81.46,
-            "minMs": 80.72,
-            "maxMs": 102.15
+            "medianMs": 88.78,
+            "minMs": 85.48,
+            "maxMs": 89.15
           },
           "scriptMs": {
-            "medianMs": 72.86,
-            "minMs": 72.29,
-            "maxMs": 86.44
+            "medianMs": 77.57,
+            "minMs": 76.11,
+            "maxMs": 78.12
           },
           "styleLayoutMs": {
-            "medianMs": 14.23,
-            "minMs": 13.48,
-            "maxMs": 19.54
+            "medianMs": 16.4,
+            "minMs": 15.5,
+            "maxMs": 16.72
           },
           "paintMs": {
-            "medianMs": 4.38,
-            "minMs": 4.11,
-            "maxMs": 7.16
+            "medianMs": 5.36,
+            "minMs": 4.6,
+            "maxMs": 5.65
           },
           "frames": {
-            "medianMs": 12,
+            "medianMs": 14,
             "minMs": 12,
-            "maxMs": 16
+            "maxMs": 14
           },
           "longestTaskMs": {
-            "medianMs": 13.72,
-            "minMs": 12.77,
-            "maxMs": 15.07
+            "medianMs": 14.42,
+            "minMs": 14.1,
+            "maxMs": 14.85
           }
         },
         "resize-reflow": {
-          "medianMs": 135,
+          "medianMs": 132,
           "samplesMs": [
-            136,
-            131,
-            135,
-            132,
-            139
+            134,
+            126,
+            132
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 56.55,
-            "minMs": 54.84,
-            "maxMs": 64.81
+            "medianMs": 59.48,
+            "minMs": 57.22,
+            "maxMs": 60.88
           },
           "scriptMs": {
-            "medianMs": 24.38,
-            "minMs": 24.16,
-            "maxMs": 28.49
+            "medianMs": 27.11,
+            "minMs": 25.12,
+            "maxMs": 28.3
           },
           "styleLayoutMs": {
-            "medianMs": 3.35,
-            "minMs": 3.11,
-            "maxMs": 4.11
+            "medianMs": 3.43,
+            "minMs": 3.43,
+            "maxMs": 3.46
           },
           "paintMs": {
-            "medianMs": 2.41,
-            "minMs": 2.19,
-            "maxMs": 2.88
+            "medianMs": 2.83,
+            "minMs": 2.4,
+            "maxMs": 2.86
           },
           "frames": {
-            "medianMs": 21,
+            "medianMs": 23,
             "minMs": 21,
             "maxMs": 23
           },
           "longestTaskMs": {
-            "medianMs": 16.07,
-            "minMs": 15.34,
-            "maxMs": 17.02
+            "medianMs": 16.5,
+            "minMs": 16.32,
+            "maxMs": 16.7
           }
         },
         "paced-stream": {
-          "medianMs": 1049,
+          "medianMs": 1051,
           "samplesMs": [
-            1049,
-            1048,
-            1049,
-            1049,
-            1036
+            1051,
+            1051,
+            1051
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 161.01,
-            "minMs": 150.84,
-            "maxMs": 176.57
+            "medianMs": 132.51,
+            "minMs": 130.8,
+            "maxMs": 154.75
           },
           "scriptMs": {
-            "medianMs": 66.71,
-            "minMs": 63.01,
-            "maxMs": 75.07
+            "medianMs": 56.43,
+            "minMs": 55.77,
+            "maxMs": 66.33
           },
           "styleLayoutMs": {
-            "medianMs": 60.07,
-            "minMs": 53.99,
-            "maxMs": 64.42
+            "medianMs": 48.04,
+            "minMs": 47.92,
+            "maxMs": 53.92
           },
           "paintMs": {
-            "medianMs": 41.63,
-            "minMs": 38.94,
-            "maxMs": 44.47
+            "medianMs": 33.58,
+            "minMs": 33.2,
+            "maxMs": 38.65
           },
           "frames": {
             "medianMs": 186,
@@ -635,25 +697,109 @@
             "maxMs": 186
           },
           "longestTaskMs": {
-            "medianMs": 10.79,
-            "minMs": 9.75,
-            "maxMs": 16.28
+            "medianMs": 11.06,
+            "minMs": 10.75,
+            "maxMs": 12.48
           },
-          "p95FrameMs": 17.4,
+          "p95FrameMs": 17.5,
           "droppedFrames": 1
+        },
+        "halfblock-60hz": {
+          "medianMs": 1017,
+          "samplesMs": [
+            986,
+            1017,
+            1050
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 966.93,
+            "minMs": 964.94,
+            "maxMs": 985.13
+          },
+          "scriptMs": {
+            "medianMs": 311.72,
+            "minMs": 308.38,
+            "maxMs": 313.35
+          },
+          "styleLayoutMs": {
+            "medianMs": 394.18,
+            "minMs": 393.24,
+            "maxMs": 394.35
+          },
+          "paintMs": {
+            "medianMs": 355.43,
+            "minMs": 353.61,
+            "maxMs": 360.47
+          },
+          "frames": {
+            "medianMs": 67,
+            "minMs": 67,
+            "maxMs": 67
+          },
+          "longestTaskMs": {
+            "medianMs": 42.59,
+            "minMs": 40.48,
+            "maxMs": 42.81
+          },
+          "p95FrameMs": 40.1,
+          "droppedFrames": 30
+        },
+        "shader-60hz": {
+          "medianMs": 784,
+          "samplesMs": [
+            735,
+            784,
+            784
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 721.58,
+            "minMs": 711.78,
+            "maxMs": 729.37
+          },
+          "scriptMs": {
+            "medianMs": 171.41,
+            "minMs": 171.13,
+            "maxMs": 172.96
+          },
+          "styleLayoutMs": {
+            "medianMs": 364.62,
+            "minMs": 363.77,
+            "maxMs": 371.09
+          },
+          "paintMs": {
+            "medianMs": 270.55,
+            "minMs": 267.82,
+            "maxMs": 271.26
+          },
+          "frames": {
+            "medianMs": 67,
+            "minMs": 67,
+            "maxMs": 67
+          },
+          "longestTaskMs": {
+            "medianMs": 31.49,
+            "minMs": 31.46,
+            "maxMs": 34.27
+          },
+          "p95FrameMs": 31.8,
+          "droppedFrames": 30
         }
       },
       "traceOverheadPct": {
-        "scroll-flood": 17.9,
-        "full-redraw": -3.4,
-        "sgr-tokens": 24.7,
-        "tui-session": 0.6,
-        "unicode-truecolor": 19.4,
-        "resize-reflow": -0.6,
-        "paced-stream": -0.1
+        "scroll-flood": 6.9,
+        "full-redraw": -4.8,
+        "sgr-tokens": 38.4,
+        "tui-session": 13,
+        "unicode-truecolor": 30.7,
+        "resize-reflow": 6.8,
+        "paced-stream": -1,
+        "halfblock-60hz": -0.8,
+        "shader-60hz": -2.9
       },
-      "mountMs": 14,
-      "heapMB": 70,
+      "mountMs": 13,
+      "heapMB": 93,
       "gzipBytes": 87643,
       "textInDom": true,
       "canvas": false,
@@ -667,75 +813,71 @@
       "grid": "120x40",
       "timings": {
         "scroll-flood": {
-          "medianMs": 151,
+          "medianMs": 169,
           "samplesMs": [
-            152,
-            156,
-            151,
-            141,
-            140
+            170,
+            155,
+            169
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 123.04,
-            "minMs": 117.55,
-            "maxMs": 129.78
+            "medianMs": 125.59,
+            "minMs": 124.45,
+            "maxMs": 125.9
           },
           "scriptMs": {
-            "medianMs": 117.59,
-            "minMs": 112.68,
-            "maxMs": 124.26
+            "medianMs": 120.24,
+            "minMs": 119.45,
+            "maxMs": 120.64
           },
           "styleLayoutMs": {
-            "medianMs": 1.23,
-            "minMs": 1.17,
-            "maxMs": 1.32
+            "medianMs": 1.22,
+            "minMs": 1.16,
+            "maxMs": 1.24
           },
           "paintMs": {
-            "medianMs": 1.54,
-            "minMs": 1.44,
-            "maxMs": 1.73
+            "medianMs": 1.55,
+            "minMs": 1.5,
+            "maxMs": 1.58
           },
           "frames": {
             "medianMs": 23,
             "minMs": 23,
-            "maxMs": 25
+            "maxMs": 23
           },
           "longestTaskMs": {
-            "medianMs": 12.47,
-            "minMs": 12.4,
-            "maxMs": 12.67
+            "medianMs": 12.57,
+            "minMs": 12.31,
+            "maxMs": 12.62
           }
         },
         "full-redraw": {
-          "medianMs": 103,
+          "medianMs": 105,
           "samplesMs": [
-            103,
-            103,
-            103,
             104,
-            107
+            106,
+            105
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 65.2,
-            "minMs": 65.07,
-            "maxMs": 69.84
+            "medianMs": 67.79,
+            "minMs": 67.35,
+            "maxMs": 68.56
           },
           "scriptMs": {
-            "medianMs": 62.81,
-            "minMs": 62.62,
-            "maxMs": 66.98
+            "medianMs": 64.88,
+            "minMs": 64.39,
+            "maxMs": 65.68
           },
           "styleLayoutMs": {
-            "medianMs": 0.54,
-            "minMs": 0.5,
-            "maxMs": 0.6
+            "medianMs": 0.58,
+            "minMs": 0.58,
+            "maxMs": 0.62
           },
           "paintMs": {
-            "medianMs": 0.71,
-            "minMs": 0.7,
-            "maxMs": 0.81
+            "medianMs": 0.79,
+            "minMs": 0.79,
+            "maxMs": 0.84
           },
           "frames": {
             "medianMs": 8,
@@ -743,163 +885,155 @@
             "maxMs": 8
           },
           "longestTaskMs": {
-            "medianMs": 12.11,
-            "minMs": 12.05,
-            "maxMs": 12.15
+            "medianMs": 12.1,
+            "minMs": 12.08,
+            "maxMs": 12.2
           }
         },
         "sgr-tokens": {
-          "medianMs": 71,
+          "medianMs": 70,
           "samplesMs": [
-            72,
-            68,
-            71,
             70,
-            75
+            60,
+            72
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 50.96,
-            "minMs": 46.12,
-            "maxMs": 78.14
+            "medianMs": 50.24,
+            "minMs": 49.3,
+            "maxMs": 50.62
           },
           "scriptMs": {
-            "medianMs": 48.17,
-            "minMs": 43.7,
-            "maxMs": 73.91
+            "medianMs": 47.76,
+            "minMs": 46.72,
+            "maxMs": 48.14
           },
           "styleLayoutMs": {
-            "medianMs": 0.66,
-            "minMs": 0.57,
-            "maxMs": 1.31
+            "medianMs": 0.61,
+            "minMs": 0.59,
+            "maxMs": 0.62
           },
           "paintMs": {
-            "medianMs": 0.83,
-            "minMs": 0.74,
-            "maxMs": 1.35
+            "medianMs": 0.76,
+            "minMs": 0.75,
+            "maxMs": 0.77
           },
           "frames": {
             "medianMs": 11,
             "minMs": 11,
-            "maxMs": 13
+            "maxMs": 11
           },
           "longestTaskMs": {
-            "medianMs": 12.31,
-            "minMs": 12.14,
-            "maxMs": 18.23
+            "medianMs": 12.29,
+            "minMs": 12.26,
+            "maxMs": 12.3
           }
         },
         "tui-session": {
-          "medianMs": 70,
+          "medianMs": 72,
           "samplesMs": [
             71,
-            71,
-            70,
-            60,
-            59
+            72,
+            73
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 40.38,
-            "minMs": 38.57,
-            "maxMs": 42.41
+            "medianMs": 40.96,
+            "minMs": 40.72,
+            "maxMs": 41.02
           },
           "scriptMs": {
-            "medianMs": 38.09,
-            "minMs": 36.6,
-            "maxMs": 39.37
+            "medianMs": 38.51,
+            "minMs": 38.37,
+            "maxMs": 38.94
           },
           "styleLayoutMs": {
-            "medianMs": 0.46,
-            "minMs": 0.37,
-            "maxMs": 0.52
+            "medianMs": 0.41,
+            "minMs": 0.4,
+            "maxMs": 0.5
           },
           "paintMs": {
-            "medianMs": 0.69,
-            "minMs": 0.57,
-            "maxMs": 1.02
+            "medianMs": 0.61,
+            "minMs": 0.6,
+            "maxMs": 0.71
           },
           "frames": {
-            "medianMs": 10,
+            "medianMs": 9,
             "minMs": 9,
             "maxMs": 10
           },
           "longestTaskMs": {
-            "medianMs": 12.09,
-            "minMs": 12,
+            "medianMs": 12.11,
+            "minMs": 12.07,
             "maxMs": 12.15
           }
         },
         "unicode-truecolor": {
-          "medianMs": 123,
+          "medianMs": 122,
           "samplesMs": [
-            123,
             122,
             122,
-            124,
-            135
+            122
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 138.05,
-            "minMs": 134.02,
-            "maxMs": 159.45
+            "medianMs": 143.47,
+            "minMs": 142.07,
+            "maxMs": 143.83
           },
           "scriptMs": {
-            "medianMs": 134.73,
-            "minMs": 131.01,
-            "maxMs": 154.26
+            "medianMs": 140.27,
+            "minMs": 138.66,
+            "maxMs": 140.5
           },
           "styleLayoutMs": {
-            "medianMs": 0.86,
-            "minMs": 0.78,
-            "maxMs": 1.63
+            "medianMs": 0.88,
+            "minMs": 0.85,
+            "maxMs": 0.9
           },
           "paintMs": {
-            "medianMs": 1.08,
-            "minMs": 1,
-            "maxMs": 1.84
+            "medianMs": 1.06,
+            "minMs": 1.04,
+            "maxMs": 1.15
           },
           "frames": {
             "medianMs": 15,
             "minMs": 15,
-            "maxMs": 17
+            "maxMs": 15
           },
           "longestTaskMs": {
-            "medianMs": 32.34,
-            "minMs": 31.64,
-            "maxMs": 38.55
+            "medianMs": 35.29,
+            "minMs": 35.17,
+            "maxMs": 35.5
           }
         },
         "resize-reflow": {
-          "medianMs": 137,
+          "medianMs": 138,
           "samplesMs": [
-            137,
-            134,
-            137,
-            142,
-            125
+            123,
+            138,
+            138
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 73.24,
-            "minMs": 66.4,
-            "maxMs": 76.05
+            "medianMs": 69.4,
+            "minMs": 69.37,
+            "maxMs": 71.1
           },
           "scriptMs": {
-            "medianMs": 35.4,
-            "minMs": 33.17,
-            "maxMs": 37.11
+            "medianMs": 35.07,
+            "minMs": 34.7,
+            "maxMs": 35.67
           },
           "styleLayoutMs": {
-            "medianMs": 1.22,
-            "minMs": 0.99,
-            "maxMs": 1.38
+            "medianMs": 1.08,
+            "minMs": 1.05,
+            "maxMs": 1.14
           },
           "paintMs": {
-            "medianMs": 1.49,
-            "minMs": 1.28,
-            "maxMs": 1.71
+            "medianMs": 1.38,
+            "minMs": 1.38,
+            "maxMs": 1.39
           },
           "frames": {
             "medianMs": 24,
@@ -907,40 +1041,38 @@
             "maxMs": 24
           },
           "longestTaskMs": {
-            "medianMs": 15.3,
-            "minMs": 13.52,
-            "maxMs": 17.14
+            "medianMs": 15.01,
+            "minMs": 14.76,
+            "maxMs": 15.27
           }
         },
         "paced-stream": {
-          "medianMs": 1034,
+          "medianMs": 1038,
           "samplesMs": [
-            1022,
-            1034,
-            1022,
-            1042,
-            1043
+            1024,
+            1038,
+            1039
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 83.88,
-            "minMs": 78.23,
-            "maxMs": 98.5
+            "medianMs": 72.33,
+            "minMs": 70.89,
+            "maxMs": 91.83
           },
           "scriptMs": {
-            "medianMs": 65.29,
-            "minMs": 60.41,
-            "maxMs": 71.46
+            "medianMs": 56.5,
+            "minMs": 55.98,
+            "maxMs": 70.19
           },
           "styleLayoutMs": {
-            "medianMs": 2.37,
+            "medianMs": 2.05,
             "minMs": 2.03,
-            "maxMs": 3.94
+            "maxMs": 2.71
           },
           "paintMs": {
-            "medianMs": 5.69,
-            "minMs": 5.17,
-            "maxMs": 9.26
+            "medianMs": 5.17,
+            "minMs": 4.37,
+            "maxMs": 6.78
           },
           "frames": {
             "medianMs": 187,
@@ -948,25 +1080,109 @@
             "maxMs": 187
           },
           "longestTaskMs": {
-            "medianMs": 17.03,
-            "minMs": 15.22,
-            "maxMs": 23.73
+            "medianMs": 19.26,
+            "minMs": 17.28,
+            "maxMs": 28.81
           },
-          "p95FrameMs": 17.6,
-          "droppedFrames": 0
+          "p95FrameMs": 17.4,
+          "droppedFrames": 1
+        },
+        "halfblock-60hz": {
+          "medianMs": 2522,
+          "samplesMs": [
+            2522,
+            2542,
+            2511
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 2111.78,
+            "minMs": 2083.09,
+            "maxMs": 2143.5
+          },
+          "scriptMs": {
+            "medianMs": 1914.92,
+            "minMs": 1912.75,
+            "maxMs": 1921.42
+          },
+          "styleLayoutMs": {
+            "medianMs": 0.54,
+            "minMs": 0.53,
+            "maxMs": 0.61
+          },
+          "paintMs": {
+            "medianMs": 2.7,
+            "minMs": 2.59,
+            "maxMs": 2.82
+          },
+          "frames": {
+            "medianMs": 67,
+            "minMs": 67,
+            "maxMs": 67
+          },
+          "longestTaskMs": {
+            "medianMs": 122.24,
+            "minMs": 118.89,
+            "maxMs": 143.5
+          },
+          "p95FrameMs": 91.4,
+          "droppedFrames": 30
+        },
+        "shader-60hz": {
+          "medianMs": 556,
+          "samplesMs": [
+            556,
+            564,
+            555
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 87.51,
+            "minMs": 86.77,
+            "maxMs": 91.44
+          },
+          "scriptMs": {
+            "medianMs": 81.13,
+            "minMs": 80.68,
+            "maxMs": 83.83
+          },
+          "styleLayoutMs": {
+            "medianMs": 0.52,
+            "minMs": 0.51,
+            "maxMs": 0.77
+          },
+          "paintMs": {
+            "medianMs": 2.03,
+            "minMs": 1.99,
+            "maxMs": 2.49
+          },
+          "frames": {
+            "medianMs": 67,
+            "minMs": 67,
+            "maxMs": 67
+          },
+          "longestTaskMs": {
+            "medianMs": 39.55,
+            "minMs": 39.04,
+            "maxMs": 40.45
+          },
+          "p95FrameMs": 17.8,
+          "droppedFrames": 1
         }
       },
       "traceOverheadPct": {
-        "scroll-flood": 14,
-        "full-redraw": -4.2,
-        "sgr-tokens": -16.8,
-        "tui-session": -0.4,
-        "unicode-truecolor": 20.6,
-        "resize-reflow": -3.1,
-        "paced-stream": -0.7
+        "scroll-flood": -2.7,
+        "full-redraw": -6.7,
+        "sgr-tokens": -6.3,
+        "tui-session": -10.5,
+        "unicode-truecolor": 20.3,
+        "resize-reflow": -4.2,
+        "paced-stream": -0.9,
+        "halfblock-60hz": -0.8,
+        "shader-60hz": -1
       },
-      "mountMs": 26,
-      "heapMB": 72,
+      "mountMs": 27,
+      "heapMB": 95,
       "gzipBytes": 122768,
       "textInDom": false,
       "canvas": true,
@@ -982,32 +1198,30 @@
         "scroll-flood": {
           "medianMs": 267,
           "samplesMs": [
+            266,
             267,
-            267,
-            267,
-            250,
-            250
+            267
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 234.53,
-            "minMs": 225.38,
-            "maxMs": 246.4
+            "medianMs": 238.78,
+            "minMs": 235.43,
+            "maxMs": 241.45
           },
           "scriptMs": {
-            "medianMs": 3.04,
-            "minMs": 2.93,
-            "maxMs": 3.27
+            "medianMs": 3.14,
+            "minMs": 2.91,
+            "maxMs": 3.25
           },
           "styleLayoutMs": {
-            "medianMs": 0.66,
-            "minMs": 0.61,
-            "maxMs": 0.7
+            "medianMs": 0.78,
+            "minMs": 0.72,
+            "maxMs": 0.81
           },
           "paintMs": {
-            "medianMs": 1.22,
-            "minMs": 1.19,
-            "maxMs": 1.31
+            "medianMs": 1.32,
+            "minMs": 1.28,
+            "maxMs": 1.35
           },
           "frames": {
             "medianMs": 5,
@@ -1015,40 +1229,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 230.56,
-            "minMs": 221.72,
-            "maxMs": 242.67
+            "medianMs": 234.9,
+            "minMs": 231.82,
+            "maxMs": 237.47
           }
         },
         "full-redraw": {
-          "medianMs": 183,
+          "medianMs": 200,
           "samplesMs": [
             200,
             184,
-            183,
-            183,
-            183
+            200
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 167.98,
-            "minMs": 158.35,
-            "maxMs": 174.64
+            "medianMs": 168.86,
+            "minMs": 168.78,
+            "maxMs": 170.54
           },
           "scriptMs": {
-            "medianMs": 2.46,
-            "minMs": 2.24,
-            "maxMs": 2.67
+            "medianMs": 2.42,
+            "minMs": 2.38,
+            "maxMs": 2.5
           },
           "styleLayoutMs": {
-            "medianMs": 0.51,
-            "minMs": 0.5,
+            "medianMs": 0.56,
+            "minMs": 0.56,
             "maxMs": 0.59
           },
           "paintMs": {
-            "medianMs": 1.11,
-            "minMs": 1.05,
-            "maxMs": 1.25
+            "medianMs": 1.25,
+            "minMs": 1.17,
+            "maxMs": 1.26
           },
           "frames": {
             "medianMs": 5,
@@ -1056,40 +1268,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 164.74,
-            "minMs": 155.52,
-            "maxMs": 171.39
+            "medianMs": 165.73,
+            "minMs": 165.53,
+            "maxMs": 167.51
           }
         },
         "sgr-tokens": {
-          "medianMs": 49,
+          "medianMs": 50,
           "samplesMs": [
-            49,
-            49,
-            51,
-            49,
+            50,
+            50,
             50
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 43.35,
-            "minMs": 40.84,
-            "maxMs": 46.67
+            "medianMs": 45.82,
+            "minMs": 45.48,
+            "maxMs": 46.71
           },
           "scriptMs": {
-            "medianMs": 11.57,
-            "minMs": 10.79,
-            "maxMs": 12.76
+            "medianMs": 12.85,
+            "minMs": 12.38,
+            "maxMs": 13.06
           },
           "styleLayoutMs": {
-            "medianMs": 6.72,
-            "minMs": 6.16,
-            "maxMs": 7.24
+            "medianMs": 7.9,
+            "minMs": 7.1,
+            "maxMs": 7.91
           },
           "paintMs": {
-            "medianMs": 5.96,
-            "minMs": 5.8,
-            "maxMs": 6.63
+            "medianMs": 6.31,
+            "minMs": 6.28,
+            "maxMs": 6.32
           },
           "frames": {
             "medianMs": 5,
@@ -1097,40 +1307,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 28.02,
-            "minMs": 26.37,
-            "maxMs": 30.05
+            "medianMs": 29.07,
+            "minMs": 28.89,
+            "maxMs": 29.66
           }
         },
         "tui-session": {
           "medianMs": 83,
           "samplesMs": [
             83,
-            67,
             83,
-            83,
-            84
+            83
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 48.66,
-            "minMs": 47.53,
-            "maxMs": 64.94
+            "medianMs": 51.56,
+            "minMs": 51.26,
+            "maxMs": 53.24
           },
           "scriptMs": {
             "medianMs": 1.29,
-            "minMs": 1.25,
-            "maxMs": 3.64
+            "minMs": 1.24,
+            "maxMs": 1.51
           },
           "styleLayoutMs": {
-            "medianMs": 0.27,
-            "minMs": 0.22,
-            "maxMs": 0.31
+            "medianMs": 0.26,
+            "minMs": 0.24,
+            "maxMs": 0.29
           },
           "paintMs": {
-            "medianMs": 0.81,
-            "minMs": 0.73,
-            "maxMs": 0.9
+            "medianMs": 0.78,
+            "minMs": 0.74,
+            "maxMs": 0.86
           },
           "frames": {
             "medianMs": 5,
@@ -1138,40 +1346,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 47.16,
-            "minMs": 45.7,
-            "maxMs": 60.98
+            "medianMs": 49.71,
+            "minMs": 49.67,
+            "maxMs": 51.69
           }
         },
         "unicode-truecolor": {
           "medianMs": 83,
           "samplesMs": [
             83,
-            84,
-            83,
-            83,
-            67
+            82,
+            84
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 71.11,
-            "minMs": 68.08,
-            "maxMs": 74.17
+            "medianMs": 72.17,
+            "minMs": 71.23,
+            "maxMs": 72.99
           },
           "scriptMs": {
-            "medianMs": 18.95,
-            "minMs": 17.69,
-            "maxMs": 21.39
+            "medianMs": 19.71,
+            "minMs": 19.42,
+            "maxMs": 20.01
           },
           "styleLayoutMs": {
-            "medianMs": 14.4,
-            "minMs": 13.08,
-            "maxMs": 16.43
+            "medianMs": 15.18,
+            "minMs": 15.11,
+            "maxMs": 15.36
           },
           "paintMs": {
-            "medianMs": 4.44,
-            "minMs": 4.15,
-            "maxMs": 4.95
+            "medianMs": 4.48,
+            "minMs": 4.48,
+            "maxMs": 4.71
           },
           "frames": {
             "medianMs": 5,
@@ -1179,40 +1385,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 47.7,
-            "minMs": 47.34,
-            "maxMs": 52.28
+            "medianMs": 49.67,
+            "minMs": 48.84,
+            "maxMs": 50.14
           }
         },
         "resize-reflow": {
           "medianMs": 133,
           "samplesMs": [
-            133,
-            133,
             134,
             133,
-            134
+            133
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 42.75,
-            "minMs": 41.03,
-            "maxMs": 47.18
+            "medianMs": 43.95,
+            "minMs": 42.9,
+            "maxMs": 44.16
           },
           "scriptMs": {
-            "medianMs": 10.65,
-            "minMs": 9.98,
-            "maxMs": 11.21
+            "medianMs": 10.55,
+            "minMs": 10.43,
+            "maxMs": 10.62
           },
           "styleLayoutMs": {
-            "medianMs": 2.65,
-            "minMs": 2.52,
-            "maxMs": 3.04
+            "medianMs": 2.71,
+            "minMs": 2.61,
+            "maxMs": 2.85
           },
           "paintMs": {
-            "medianMs": 3.41,
-            "minMs": 3.19,
-            "maxMs": 3.92
+            "medianMs": 3.4,
+            "minMs": 3.27,
+            "maxMs": 3.69
           },
           "frames": {
             "medianMs": 15,
@@ -1220,40 +1424,38 @@
             "maxMs": 15
           },
           "longestTaskMs": {
-            "medianMs": 18.75,
-            "minMs": 17.95,
-            "maxMs": 20.51
+            "medianMs": 19.65,
+            "minMs": 19.35,
+            "maxMs": 19.86
           }
         },
         "paced-stream": {
           "medianMs": 1050,
           "samplesMs": [
             1050,
-            1050,
             1049,
-            1051,
-            1048
+            1050
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 269.32,
-            "minMs": 235.97,
-            "maxMs": 287.63
+            "medianMs": 255.98,
+            "minMs": 245.53,
+            "maxMs": 291.95
           },
           "scriptMs": {
-            "medianMs": 194.92,
-            "minMs": 169.64,
-            "maxMs": 202.4
+            "medianMs": 184.37,
+            "minMs": 178.48,
+            "maxMs": 210.26
           },
           "styleLayoutMs": {
-            "medianMs": 91.5,
-            "minMs": 79.06,
-            "maxMs": 93.65
+            "medianMs": 84.35,
+            "minMs": 82.99,
+            "maxMs": 98.02
           },
           "paintMs": {
-            "medianMs": 71.99,
-            "minMs": 63.53,
-            "maxMs": 78.91
+            "medianMs": 67.79,
+            "minMs": 66.01,
+            "maxMs": 75.39
           },
           "frames": {
             "medianMs": 125,
@@ -1261,25 +1463,109 @@
             "maxMs": 125
           },
           "longestTaskMs": {
-            "medianMs": 14.47,
-            "minMs": 13.91,
-            "maxMs": 15.07
+            "medianMs": 15.09,
+            "minMs": 14.24,
+            "maxMs": 18.43
           },
-          "p95FrameMs": 17.4,
+          "p95FrameMs": 17.7,
           "droppedFrames": 1
+        },
+        "halfblock-60hz": {
+          "medianMs": 550,
+          "samplesMs": [
+            550,
+            550,
+            549
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 85.76,
+            "minMs": 85.73,
+            "maxMs": 86.11
+          },
+          "scriptMs": {
+            "medianMs": 29.03,
+            "minMs": 28.67,
+            "maxMs": 29.46
+          },
+          "styleLayoutMs": {
+            "medianMs": 1.13,
+            "minMs": 1.05,
+            "maxMs": 1.15
+          },
+          "paintMs": {
+            "medianMs": 3.27,
+            "minMs": 3.19,
+            "maxMs": 3.3
+          },
+          "frames": {
+            "medianMs": 65,
+            "minMs": 65,
+            "maxMs": 65
+          },
+          "longestTaskMs": {
+            "medianMs": 6.12,
+            "minMs": 6.03,
+            "maxMs": 6.31
+          },
+          "p95FrameMs": 17.7,
+          "droppedFrames": 1
+        },
+        "shader-60hz": {
+          "medianMs": 823,
+          "samplesMs": [
+            844,
+            823,
+            784
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 759.52,
+            "minMs": 738.2,
+            "maxMs": 761.2
+          },
+          "scriptMs": {
+            "medianMs": 511.74,
+            "minMs": 500.52,
+            "maxMs": 512.05
+          },
+          "styleLayoutMs": {
+            "medianMs": 345.35,
+            "minMs": 337.7,
+            "maxMs": 345.59
+          },
+          "paintMs": {
+            "medianMs": 311.13,
+            "minMs": 296.81,
+            "maxMs": 312.84
+          },
+          "frames": {
+            "medianMs": 65,
+            "minMs": 65,
+            "maxMs": 65
+          },
+          "longestTaskMs": {
+            "medianMs": 34.95,
+            "minMs": 33.23,
+            "maxMs": 35.76
+          },
+          "p95FrameMs": 43.6,
+          "droppedFrames": 29
         }
       },
       "traceOverheadPct": {
-        "scroll-flood": -3.3,
-        "full-redraw": 2.8,
-        "sgr-tokens": 6.5,
-        "tui-session": -14.3,
-        "unicode-truecolor": -9.7,
-        "resize-reflow": -1.3,
-        "paced-stream": -1
+        "scroll-flood": -1.7,
+        "full-redraw": -1.6,
+        "sgr-tokens": 0,
+        "tui-session": -5.5,
+        "unicode-truecolor": -7.8,
+        "resize-reflow": -1.6,
+        "paced-stream": -0.6,
+        "halfblock-60hz": -3,
+        "shader-60hz": 1.3
       },
-      "mountMs": 16,
-      "heapMB": 54,
+      "mountMs": 14,
+      "heapMB": 76,
       "gzipBytes": 78871,
       "textInDom": true,
       "canvas": true,
@@ -1295,32 +1581,30 @@
         "scroll-flood": {
           "medianMs": 266,
           "samplesMs": [
-            267,
-            267,
             266,
-            250,
-            251
+            266,
+            291
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 248.4,
-            "minMs": 243.83,
-            "maxMs": 251.24
+            "medianMs": 246.84,
+            "minMs": 245.11,
+            "maxMs": 249.86
           },
           "scriptMs": {
-            "medianMs": 12.17,
-            "minMs": 11.33,
-            "maxMs": 19.05
+            "medianMs": 11.04,
+            "minMs": 10.9,
+            "maxMs": 11.12
           },
           "styleLayoutMs": {
-            "medianMs": 0.41,
-            "minMs": 0.4,
-            "maxMs": 0.45
+            "medianMs": 0.39,
+            "minMs": 0.37,
+            "maxMs": 0.4
           },
           "paintMs": {
-            "medianMs": 0.92,
-            "minMs": 0.9,
-            "maxMs": 1.04
+            "medianMs": 0.9,
+            "minMs": 0.87,
+            "maxMs": 0.91
           },
           "frames": {
             "medianMs": 5,
@@ -1328,39 +1612,76 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 235.46,
-            "minMs": 223.99,
-            "maxMs": 239.07
+            "medianMs": 232.63,
+            "minMs": 230.25,
+            "maxMs": 235.35
           }
         },
         "full-redraw": {
           "medianMs": 200,
           "samplesMs": [
+            201,
             200,
-            200,
-            200,
-            183,
-            184
+            200
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 176.72,
-            "minMs": 174.97,
-            "maxMs": 183.78
+            "medianMs": 181.52,
+            "minMs": 180.93,
+            "maxMs": 182.09
           },
           "scriptMs": {
-            "medianMs": 11.21,
-            "minMs": 10.36,
-            "maxMs": 18.17
+            "medianMs": 10.87,
+            "minMs": 10.74,
+            "maxMs": 11.43
           },
           "styleLayoutMs": {
-            "medianMs": 0.34,
-            "minMs": 0.34,
-            "maxMs": 0.38
+            "medianMs": 0.36,
+            "minMs": 0.33,
+            "maxMs": 0.36
           },
           "paintMs": {
-            "medianMs": 0.85,
+            "medianMs": 0.9,
             "minMs": 0.8,
+            "maxMs": 0.91
+          },
+          "frames": {
+            "medianMs": 5,
+            "minMs": 5,
+            "maxMs": 5
+          },
+          "longestTaskMs": {
+            "medianMs": 166.91,
+            "minMs": 166.87,
+            "maxMs": 168.02
+          }
+        },
+        "sgr-tokens": {
+          "medianMs": 50,
+          "samplesMs": [
+            50,
+            50,
+            50
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 44.66,
+            "minMs": 43.99,
+            "maxMs": 46.95
+          },
+          "scriptMs": {
+            "medianMs": 12.88,
+            "minMs": 11.76,
+            "maxMs": 13.82
+          },
+          "styleLayoutMs": {
+            "medianMs": 0.37,
+            "minMs": 0.35,
+            "maxMs": 0.42
+          },
+          "paintMs": {
+            "medianMs": 0.87,
+            "minMs": 0.83,
             "maxMs": 0.9
           },
           "frames": {
@@ -1369,81 +1690,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 163.74,
-            "minMs": 156.67,
-            "maxMs": 171.56
-          }
-        },
-        "sgr-tokens": {
-          "medianMs": 50,
-          "samplesMs": [
-            50,
-            51,
-            49,
-            50,
-            50
-          ],
-          "failures": 0,
-          "cpuMs": {
-            "medianMs": 43.71,
-            "minMs": 39.81,
-            "maxMs": 48.8
-          },
-          "scriptMs": {
-            "medianMs": 12.57,
-            "minMs": 11.19,
-            "maxMs": 19.03
-          },
-          "styleLayoutMs": {
-            "medianMs": 0.35,
-            "minMs": 0.35,
-            "maxMs": 0.44
-          },
-          "paintMs": {
-            "medianMs": 0.86,
-            "minMs": 0.84,
-            "maxMs": 0.93
-          },
-          "frames": {
-            "medianMs": 5,
-            "minMs": 5,
-            "maxMs": 5
-          },
-          "longestTaskMs": {
-            "medianMs": 28.95,
-            "minMs": 26.53,
-            "maxMs": 30.42
+            "medianMs": 29.3,
+            "minMs": 28.84,
+            "maxMs": 29.78
           }
         },
         "tui-session": {
           "medianMs": 83,
           "samplesMs": [
             83,
-            84,
             83,
-            66,
-            66
+            83
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 64.25,
-            "minMs": 57.36,
-            "maxMs": 71.05
+            "medianMs": 63.37,
+            "minMs": 62.82,
+            "maxMs": 63.45
           },
           "scriptMs": {
-            "medianMs": 10.79,
-            "minMs": 9.53,
-            "maxMs": 19.28
+            "medianMs": 10.1,
+            "minMs": 9.98,
+            "maxMs": 10.37
           },
           "styleLayoutMs": {
-            "medianMs": 0.35,
-            "minMs": 0.3,
-            "maxMs": 0.37
+            "medianMs": 0.33,
+            "minMs": 0.33,
+            "maxMs": 0.35
           },
           "paintMs": {
-            "medianMs": 0.88,
-            "minMs": 0.77,
-            "maxMs": 1.06
+            "medianMs": 0.85,
+            "minMs": 0.82,
+            "maxMs": 0.86
           },
           "frames": {
             "medianMs": 5,
@@ -1451,40 +1729,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 51.01,
-            "minMs": 46.45,
-            "maxMs": 54.69
+            "medianMs": 49.8,
+            "minMs": 49.79,
+            "maxMs": 50.02
           }
         },
         "unicode-truecolor": {
           "medianMs": 83,
           "samplesMs": [
             83,
-            99,
-            84,
             83,
             83
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 77.01,
-            "minMs": 72.92,
-            "maxMs": 85.27
+            "medianMs": 76.77,
+            "minMs": 75.94,
+            "maxMs": 78.8
           },
           "scriptMs": {
-            "medianMs": 25.81,
-            "minMs": 23.57,
-            "maxMs": 29.6
+            "medianMs": 24.03,
+            "minMs": 22.92,
+            "maxMs": 24.2
           },
           "styleLayoutMs": {
-            "medianMs": 0.4,
-            "minMs": 0.37,
-            "maxMs": 0.68
+            "medianMs": 0.41,
+            "minMs": 0.4,
+            "maxMs": 0.43
           },
           "paintMs": {
-            "medianMs": 0.88,
+            "medianMs": 0.86,
             "minMs": 0.85,
-            "maxMs": 1.44
+            "maxMs": 0.9
           },
           "frames": {
             "medianMs": 5,
@@ -1492,40 +1768,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 48.38,
-            "minMs": 46.81,
-            "maxMs": 58.69
+            "medianMs": 49.59,
+            "minMs": 49.35,
+            "maxMs": 51.28
           }
         },
         "resize-reflow": {
           "medianMs": 133,
           "samplesMs": [
             133,
-            134,
             133,
-            132,
-            133
+            134
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 51.98,
-            "minMs": 48.65,
-            "maxMs": 57.37
+            "medianMs": 50.17,
+            "minMs": 49.09,
+            "maxMs": 50.4
           },
           "scriptMs": {
-            "medianMs": 19.22,
-            "minMs": 16.08,
-            "maxMs": 22.52
+            "medianMs": 15.45,
+            "minMs": 15.17,
+            "maxMs": 15.57
           },
           "styleLayoutMs": {
-            "medianMs": 1.17,
-            "minMs": 1,
-            "maxMs": 1.82
+            "medianMs": 1.09,
+            "minMs": 1.08,
+            "maxMs": 1.13
           },
           "paintMs": {
-            "medianMs": 1.94,
-            "minMs": 1.59,
-            "maxMs": 2.44
+            "medianMs": 1.68,
+            "minMs": 1.67,
+            "maxMs": 1.72
           },
           "frames": {
             "medianMs": 15,
@@ -1533,9 +1807,9 @@
             "maxMs": 15
           },
           "longestTaskMs": {
-            "medianMs": 20.05,
-            "minMs": 18.82,
-            "maxMs": 21.14
+            "medianMs": 19.36,
+            "minMs": 19.32,
+            "maxMs": 19.6
           }
         },
         "paced-stream": {
@@ -1543,30 +1817,28 @@
           "samplesMs": [
             1050,
             1050,
-            1050,
-            1050,
             1050
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 86.99,
-            "minMs": 74.08,
-            "maxMs": 93.16
+            "medianMs": 75.07,
+            "minMs": 74.75,
+            "maxMs": 75.82
           },
           "scriptMs": {
-            "medianMs": 56.71,
-            "minMs": 48.68,
-            "maxMs": 59.65
+            "medianMs": 48.2,
+            "minMs": 47.79,
+            "maxMs": 48.28
           },
           "styleLayoutMs": {
-            "medianMs": 3.48,
-            "minMs": 3.08,
-            "maxMs": 5.82
+            "medianMs": 3.37,
+            "minMs": 3.21,
+            "maxMs": 3.42
           },
           "paintMs": {
-            "medianMs": 4.71,
-            "minMs": 4.44,
-            "maxMs": 6.8
+            "medianMs": 4.5,
+            "minMs": 4.29,
+            "maxMs": 4.61
           },
           "frames": {
             "medianMs": 125,
@@ -1574,25 +1846,109 @@
             "maxMs": 125
           },
           "longestTaskMs": {
-            "medianMs": 22.74,
-            "minMs": 20.93,
-            "maxMs": 27.5
+            "medianMs": 20.82,
+            "minMs": 20.65,
+            "maxMs": 22.44
           },
           "p95FrameMs": 17.5,
+          "droppedFrames": 1
+        },
+        "halfblock-60hz": {
+          "medianMs": 550,
+          "samplesMs": [
+            550,
+            550,
+            550
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 84.05,
+            "minMs": 82.92,
+            "maxMs": 86.47
+          },
+          "scriptMs": {
+            "medianMs": 25.58,
+            "minMs": 24.17,
+            "maxMs": 27.05
+          },
+          "styleLayoutMs": {
+            "medianMs": 1.79,
+            "minMs": 1.79,
+            "maxMs": 1.9
+          },
+          "paintMs": {
+            "medianMs": 2.68,
+            "minMs": 2.66,
+            "maxMs": 2.83
+          },
+          "frames": {
+            "medianMs": 65,
+            "minMs": 65,
+            "maxMs": 65
+          },
+          "longestTaskMs": {
+            "medianMs": 12.5,
+            "minMs": 11.54,
+            "maxMs": 13.67
+          },
+          "p95FrameMs": 17.6,
+          "droppedFrames": 1
+        },
+        "shader-60hz": {
+          "medianMs": 550,
+          "samplesMs": [
+            551,
+            550,
+            550
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 78.1,
+            "minMs": 77.41,
+            "maxMs": 84.5
+          },
+          "scriptMs": {
+            "medianMs": 35.53,
+            "minMs": 35.19,
+            "maxMs": 38.86
+          },
+          "styleLayoutMs": {
+            "medianMs": 1.71,
+            "minMs": 1.68,
+            "maxMs": 2.14
+          },
+          "paintMs": {
+            "medianMs": 2.6,
+            "minMs": 2.57,
+            "maxMs": 3.16
+          },
+          "frames": {
+            "medianMs": 65,
+            "minMs": 65,
+            "maxMs": 65
+          },
+          "longestTaskMs": {
+            "medianMs": 20.84,
+            "minMs": 20.33,
+            "maxMs": 21.27
+          },
+          "p95FrameMs": 17.6,
           "droppedFrames": 1
         }
       },
       "traceOverheadPct": {
-        "scroll-flood": -0.6,
-        "full-redraw": -6,
-        "sgr-tokens": 16.8,
-        "tui-session": -6.5,
-        "unicode-truecolor": 4.9,
-        "resize-reflow": 2.3,
-        "paced-stream": -1
+        "scroll-flood": -1.3,
+        "full-redraw": -1.8,
+        "sgr-tokens": 1.6,
+        "tui-session": -2.3,
+        "unicode-truecolor": -4.9,
+        "resize-reflow": -1.4,
+        "paced-stream": -0.8,
+        "halfblock-60hz": -3.2,
+        "shader-60hz": -3.3
       },
-      "mountMs": 16,
-      "heapMB": 54,
+      "mountMs": 14,
+      "heapMB": 77,
       "gzipBytes": 78871,
       "textInDom": false,
       "canvas": true,
@@ -1606,24 +1962,22 @@
       "grid": "120x40",
       "timings": {
         "scroll-flood": {
-          "medianMs": 130,
+          "medianMs": 146,
           "samplesMs": [
-            130,
-            129,
+            147,
             146,
-            130,
-            131
+            130
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 104.41,
-            "minMs": 102.96,
-            "maxMs": 118.09
+            "medianMs": 103.88,
+            "minMs": 103.41,
+            "maxMs": 104.13
           },
           "scriptMs": {
-            "medianMs": 5.28,
-            "minMs": 4.89,
-            "maxMs": 5.44
+            "medianMs": 4.92,
+            "minMs": 4.85,
+            "maxMs": 4.95
           },
           "styleLayoutMs": {
             "medianMs": 0,
@@ -1631,9 +1985,9 @@
             "maxMs": 0
           },
           "paintMs": {
-            "medianMs": 2.37,
-            "minMs": 2.19,
-            "maxMs": 2.48
+            "medianMs": 2.29,
+            "minMs": 2.24,
+            "maxMs": 2.43
           },
           "frames": {
             "medianMs": 575,
@@ -1641,30 +1995,28 @@
             "maxMs": 575
           },
           "longestTaskMs": {
-            "medianMs": 94,
-            "minMs": 92.27,
-            "maxMs": 106.76
+            "medianMs": 93.25,
+            "minMs": 92.92,
+            "maxMs": 93.3
           }
         },
         "full-redraw": {
-          "medianMs": 147,
+          "medianMs": 146,
           "samplesMs": [
             146,
             147,
-            147,
-            147,
-            147
+            146
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 117.09,
-            "minMs": 115.16,
-            "maxMs": 125.25
+            "medianMs": 120.94,
+            "minMs": 119.29,
+            "maxMs": 123.73
           },
           "scriptMs": {
-            "medianMs": 5.17,
-            "minMs": 4.91,
-            "maxMs": 5.38
+            "medianMs": 5.41,
+            "minMs": 5.31,
+            "maxMs": 5.57
           },
           "styleLayoutMs": {
             "medianMs": 0,
@@ -1672,9 +2024,9 @@
             "maxMs": 0
           },
           "paintMs": {
-            "medianMs": 2.8,
-            "minMs": 2.77,
-            "maxMs": 3.09
+            "medianMs": 3.06,
+            "minMs": 3.03,
+            "maxMs": 3.1
           },
           "frames": {
             "medianMs": 473,
@@ -1682,30 +2034,28 @@
             "maxMs": 473
           },
           "longestTaskMs": {
-            "medianMs": 106.21,
-            "minMs": 104.21,
-            "maxMs": 113.62
+            "medianMs": 109.05,
+            "minMs": 107.63,
+            "maxMs": 112.05
           }
         },
         "sgr-tokens": {
           "medianMs": 80,
           "samplesMs": [
             80,
-            81,
-            79,
             80,
             81
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 51.24,
-            "minMs": 48.46,
-            "maxMs": 59.66
+            "medianMs": 51.62,
+            "minMs": 51.16,
+            "maxMs": 53.9
           },
           "scriptMs": {
-            "medianMs": 6.56,
-            "minMs": 5.87,
-            "maxMs": 8.55
+            "medianMs": 6.38,
+            "minMs": 6.21,
+            "maxMs": 6.77
           },
           "styleLayoutMs": {
             "medianMs": 0,
@@ -1713,9 +2063,9 @@
             "maxMs": 0
           },
           "paintMs": {
-            "medianMs": 2.6,
-            "minMs": 2.43,
-            "maxMs": 3.72
+            "medianMs": 2.58,
+            "minMs": 2.57,
+            "maxMs": 2.81
           },
           "frames": {
             "medianMs": 107,
@@ -1723,30 +2073,28 @@
             "maxMs": 107
           },
           "longestTaskMs": {
-            "medianMs": 39.03,
-            "minMs": 36.86,
-            "maxMs": 44.18
+            "medianMs": 39.63,
+            "minMs": 39.41,
+            "maxMs": 40.95
           }
         },
         "tui-session": {
-          "medianMs": 97,
+          "medianMs": 96,
           "samplesMs": [
-            97,
-            97,
-            97,
-            97,
-            97
+            96,
+            96,
+            98
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 55.81,
-            "minMs": 53.34,
-            "maxMs": 70.97
+            "medianMs": 56.68,
+            "minMs": 56.27,
+            "maxMs": 57.39
           },
           "scriptMs": {
-            "medianMs": 3.99,
-            "minMs": 3.91,
-            "maxMs": 4.52
+            "medianMs": 4.06,
+            "minMs": 4.04,
+            "maxMs": 4.06
           },
           "styleLayoutMs": {
             "medianMs": 0,
@@ -1754,9 +2102,9 @@
             "maxMs": 0
           },
           "paintMs": {
-            "medianMs": 0.7,
-            "minMs": 0.67,
-            "maxMs": 0.88
+            "medianMs": 0.72,
+            "minMs": 0.7,
+            "maxMs": 0.73
           },
           "frames": {
             "medianMs": 171,
@@ -1764,30 +2112,28 @@
             "maxMs": 171
           },
           "longestTaskMs": {
-            "medianMs": 48.47,
-            "minMs": 46.26,
-            "maxMs": 62.36
+            "medianMs": 49.4,
+            "minMs": 48.93,
+            "maxMs": 49.98
           }
         },
         "unicode-truecolor": {
           "medianMs": 113,
           "samplesMs": [
-            112,
             113,
             113,
-            113,
-            114
+            113
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 82.02,
-            "minMs": 80.32,
-            "maxMs": 88.55
+            "medianMs": 86.35,
+            "minMs": 86.07,
+            "maxMs": 87.27
           },
           "scriptMs": {
-            "medianMs": 11.71,
-            "minMs": 11.6,
-            "maxMs": 13.11
+            "medianMs": 12.91,
+            "minMs": 12.78,
+            "maxMs": 13.06
           },
           "styleLayoutMs": {
             "medianMs": 0,
@@ -1795,9 +2141,9 @@
             "maxMs": 0
           },
           "paintMs": {
-            "medianMs": 4.61,
-            "minMs": 4.42,
-            "maxMs": 5.54
+            "medianMs": 5.05,
+            "minMs": 4.94,
+            "maxMs": 5.13
           },
           "frames": {
             "medianMs": 132,
@@ -1805,9 +2151,9 @@
             "maxMs": 132
           },
           "longestTaskMs": {
-            "medianMs": 62.96,
-            "minMs": 61.02,
-            "maxMs": 66.81
+            "medianMs": 65.44,
+            "minMs": 65.02,
+            "maxMs": 66.17
           }
         },
         "resize-reflow": {
@@ -1815,30 +2161,28 @@
           "samplesMs": [
             163,
             163,
-            163,
-            163,
-            164
+            163
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 44.33,
-            "minMs": 41.26,
-            "maxMs": 47.51
+            "medianMs": 43.46,
+            "minMs": 42.67,
+            "maxMs": 43.61
           },
           "scriptMs": {
-            "medianMs": 9.03,
-            "minMs": 8.43,
-            "maxMs": 10.15
+            "medianMs": 8.83,
+            "minMs": 8.72,
+            "maxMs": 9.16
           },
           "styleLayoutMs": {
-            "medianMs": 0.38,
-            "minMs": 0.29,
-            "maxMs": 0.43
+            "medianMs": 0.33,
+            "minMs": 0.33,
+            "maxMs": 0.33
           },
           "paintMs": {
-            "medianMs": 8.34,
-            "minMs": 7.68,
-            "maxMs": 8.98
+            "medianMs": 8,
+            "minMs": 7.9,
+            "maxMs": 8.08
           },
           "frames": {
             "medianMs": 44,
@@ -1846,9 +2190,9 @@
             "maxMs": 44
           },
           "longestTaskMs": {
-            "medianMs": 9.94,
-            "minMs": 9.35,
-            "maxMs": 12.32
+            "medianMs": 9.93,
+            "minMs": 9.56,
+            "maxMs": 10.2
           }
         },
         "paced-stream": {
@@ -1856,20 +2200,18 @@
           "samplesMs": [
             2063,
             2063,
-            2063,
-            2063,
-            2062
+            2063
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 383.58,
-            "minMs": 347.83,
-            "maxMs": 395.37
+            "medianMs": 324.42,
+            "minMs": 316.32,
+            "maxMs": 328.86
           },
           "scriptMs": {
-            "medianMs": 283.08,
-            "minMs": 260.2,
-            "maxMs": 302.48
+            "medianMs": 238.64,
+            "minMs": 235.02,
+            "maxMs": 241.87
           },
           "styleLayoutMs": {
             "medianMs": 0,
@@ -1877,9 +2219,9 @@
             "maxMs": 0
           },
           "paintMs": {
-            "medianMs": 69.05,
-            "minMs": 62.21,
-            "maxMs": 69.99
+            "medianMs": 58.94,
+            "minMs": 56.68,
+            "maxMs": 59.85
           },
           "frames": {
             "medianMs": 249,
@@ -1887,25 +2229,109 @@
             "maxMs": 249
           },
           "longestTaskMs": {
-            "medianMs": 13.26,
-            "minMs": 12.14,
-            "maxMs": 14.68
+            "medianMs": 13.71,
+            "minMs": 13.58,
+            "maxMs": 14.43
           },
-          "p95FrameMs": 34,
+          "p95FrameMs": 34.1,
           "droppedFrames": 60
+        },
+        "halfblock-60hz": {
+          "medianMs": 1063,
+          "samplesMs": [
+            1063,
+            1063,
+            1063
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 392.35,
+            "minMs": 391.57,
+            "maxMs": 402.8
+          },
+          "scriptMs": {
+            "medianMs": 238.61,
+            "minMs": 238.6,
+            "maxMs": 245.53
+          },
+          "styleLayoutMs": {
+            "medianMs": 0,
+            "minMs": 0,
+            "maxMs": 0
+          },
+          "paintMs": {
+            "medianMs": 68.36,
+            "minMs": 67.77,
+            "maxMs": 70.26
+          },
+          "frames": {
+            "medianMs": 129,
+            "minMs": 129,
+            "maxMs": 129
+          },
+          "longestTaskMs": {
+            "medianMs": 14.88,
+            "minMs": 14.73,
+            "maxMs": 15.27
+          },
+          "p95FrameMs": 34.2,
+          "droppedFrames": 30
+        },
+        "shader-60hz": {
+          "medianMs": 1063,
+          "samplesMs": [
+            1063,
+            1063,
+            1063
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 258.48,
+            "minMs": 257.84,
+            "maxMs": 266.71
+          },
+          "scriptMs": {
+            "medianMs": 152.3,
+            "minMs": 152.01,
+            "maxMs": 155.81
+          },
+          "styleLayoutMs": {
+            "medianMs": 0,
+            "minMs": 0,
+            "maxMs": 0
+          },
+          "paintMs": {
+            "medianMs": 59.5,
+            "minMs": 58.82,
+            "maxMs": 61.39
+          },
+          "frames": {
+            "medianMs": 129,
+            "minMs": 129,
+            "maxMs": 129
+          },
+          "longestTaskMs": {
+            "medianMs": 15.79,
+            "minMs": 15.64,
+            "maxMs": 16.99
+          },
+          "p95FrameMs": 34.3,
+          "droppedFrames": 30
         }
       },
       "traceOverheadPct": {
-        "scroll-flood": 4,
-        "full-redraw": -0.4,
-        "sgr-tokens": 3.8,
-        "tui-session": -0.2,
-        "unicode-truecolor": -12.4,
-        "resize-reflow": -9.6,
-        "paced-stream": -0.2
+        "scroll-flood": -5,
+        "full-redraw": 7.1,
+        "sgr-tokens": 9,
+        "tui-session": -5.5,
+        "unicode-truecolor": -7,
+        "resize-reflow": -6.2,
+        "paced-stream": -1,
+        "halfblock-60hz": -1,
+        "shader-60hz": -0.8
       },
-      "mountMs": 20,
-      "heapMB": 55,
+      "mountMs": 18,
+      "heapMB": 77,
       "gzipBytes": 184556,
       "textInDom": false,
       "canvas": true,
@@ -1919,280 +2345,266 @@
       "grid": "120x40",
       "timings": {
         "scroll-flood": {
-          "medianMs": 139,
+          "medianMs": 152,
           "samplesMs": [
-            132,
-            149,
-            151,
-            139,
-            139
+            153,
+            135,
+            152
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 124.88,
-            "minMs": 114.64,
-            "maxMs": 128.33
+            "medianMs": 120.69,
+            "minMs": 120.21,
+            "maxMs": 123.37
           },
           "scriptMs": {
-            "medianMs": 115.6,
-            "minMs": 107.17,
-            "maxMs": 118.95
+            "medianMs": 112.01,
+            "minMs": 111.39,
+            "maxMs": 113.52
           },
           "styleLayoutMs": {
-            "medianMs": 4.19,
-            "minMs": 3.4,
-            "maxMs": 4.29
+            "medianMs": 3.68,
+            "minMs": 3.65,
+            "maxMs": 4.16
           },
           "paintMs": {
-            "medianMs": 3.04,
-            "minMs": 2.59,
-            "maxMs": 3.21
+            "medianMs": 2.77,
+            "minMs": 2.68,
+            "maxMs": 3.14
           },
           "frames": {
-            "medianMs": 22,
+            "medianMs": 20,
             "minMs": 20,
             "maxMs": 22
           },
           "longestTaskMs": {
-            "medianMs": 12.56,
-            "minMs": 12.36,
-            "maxMs": 12.77
+            "medianMs": 12.49,
+            "minMs": 12.41,
+            "maxMs": 12.57
           }
         },
         "full-redraw": {
-          "medianMs": 99,
+          "medianMs": 102,
           "samplesMs": [
-            101,
-            88,
-            99,
-            99,
-            99
+            103,
+            102,
+            101
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 61.62,
-            "minMs": 58.93,
-            "maxMs": 62.67
+            "medianMs": 61.48,
+            "minMs": 61.24,
+            "maxMs": 62.3
           },
           "scriptMs": {
-            "medianMs": 56.53,
-            "minMs": 54.61,
-            "maxMs": 57.71
+            "medianMs": 56.59,
+            "minMs": 56.59,
+            "maxMs": 57.27
           },
           "styleLayoutMs": {
-            "medianMs": 2,
-            "minMs": 1.8,
-            "maxMs": 2.21
+            "medianMs": 2.04,
+            "minMs": 1.95,
+            "maxMs": 2.1
           },
           "paintMs": {
-            "medianMs": 1.57,
-            "minMs": 1.32,
-            "maxMs": 1.67
+            "medianMs": 1.6,
+            "minMs": 1.55,
+            "maxMs": 1.62
           },
           "frames": {
             "medianMs": 8,
             "minMs": 8,
-            "maxMs": 9
+            "maxMs": 8
           },
           "longestTaskMs": {
-            "medianMs": 12.11,
-            "minMs": 12.05,
-            "maxMs": 12.2
+            "medianMs": 12.12,
+            "minMs": 12.12,
+            "maxMs": 12.15
           }
         },
         "sgr-tokens": {
-          "medianMs": 68,
+          "medianMs": 69,
           "samplesMs": [
-            68,
-            68,
             69,
-            72,
-            66
+            69,
+            69
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 60.92,
-            "minMs": 55.06,
-            "maxMs": 98.87
+            "medianMs": 68.02,
+            "minMs": 59.06,
+            "maxMs": 85.68
           },
           "scriptMs": {
-            "medianMs": 40.89,
-            "minMs": 37.4,
-            "maxMs": 52.75
+            "medianMs": 41.05,
+            "minMs": 39.92,
+            "maxMs": 46.08
           },
           "styleLayoutMs": {
-            "medianMs": 12.35,
-            "minMs": 10.75,
-            "maxMs": 28.23
+            "medianMs": 17.02,
+            "minMs": 11.76,
+            "maxMs": 24.92
           },
           "paintMs": {
-            "medianMs": 9.13,
-            "minMs": 8.56,
-            "maxMs": 23.25
+            "medianMs": 13.43,
+            "minMs": 9.11,
+            "maxMs": 19.84
           },
           "frames": {
-            "medianMs": 8,
+            "medianMs": 10,
             "minMs": 8,
             "maxMs": 12
           },
           "longestTaskMs": {
-            "medianMs": 12.23,
-            "minMs": 12.05,
-            "maxMs": 15.09
+            "medianMs": 12.31,
+            "minMs": 12.31,
+            "maxMs": 12.55
           }
         },
         "tui-session": {
           "medianMs": 69,
           "samplesMs": [
-            66,
-            69,
-            69,
-            72,
-            72
+            68,
+            70,
+            69
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 34.69,
-            "minMs": 32.74,
-            "maxMs": 40.1
+            "medianMs": 34.03,
+            "minMs": 33.88,
+            "maxMs": 34.61
           },
           "scriptMs": {
-            "medianMs": 31.9,
-            "minMs": 30.27,
-            "maxMs": 36.5
+            "medianMs": 31.34,
+            "minMs": 31.22,
+            "maxMs": 31.92
           },
           "styleLayoutMs": {
-            "medianMs": 0.84,
-            "minMs": 0.8,
-            "maxMs": 1.42
+            "medianMs": 0.89,
+            "minMs": 0.84,
+            "maxMs": 1.01
           },
           "paintMs": {
-            "medianMs": 0.68,
-            "minMs": 0.67,
-            "maxMs": 0.92
+            "medianMs": 0.67,
+            "minMs": 0.66,
+            "maxMs": 0.67
           },
           "frames": {
             "medianMs": 8,
             "minMs": 8,
-            "maxMs": 9
+            "maxMs": 8
           },
           "longestTaskMs": {
-            "medianMs": 12.11,
-            "minMs": 12.07,
-            "maxMs": 12.35
+            "medianMs": 12.15,
+            "minMs": 12.12,
+            "maxMs": 12.16
           }
         },
         "unicode-truecolor": {
-          "medianMs": 102,
+          "medianMs": 101,
           "samplesMs": [
-            105,
-            102,
-            102,
-            83,
-            89
+            87,
+            101,
+            102
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 81.33,
-            "minMs": 77.98,
-            "maxMs": 90.58
+            "medianMs": 84.75,
+            "minMs": 84.62,
+            "maxMs": 87.41
           },
           "scriptMs": {
-            "medianMs": 70.88,
-            "minMs": 69.2,
-            "maxMs": 75.94
+            "medianMs": 73.23,
+            "minMs": 73.22,
+            "maxMs": 74.09
           },
           "styleLayoutMs": {
-            "medianMs": 6.23,
-            "minMs": 4.93,
-            "maxMs": 8.14
+            "medianMs": 6.49,
+            "minMs": 6.47,
+            "maxMs": 7.65
           },
           "paintMs": {
-            "medianMs": 4.38,
-            "minMs": 3.6,
-            "maxMs": 6.14
+            "medianMs": 4.55,
+            "minMs": 4.52,
+            "maxMs": 5.36
           },
           "frames": {
             "medianMs": 14,
-            "minMs": 12,
+            "minMs": 14,
             "maxMs": 16
           },
           "longestTaskMs": {
-            "medianMs": 12.58,
-            "minMs": 12.33,
-            "maxMs": 12.62
+            "medianMs": 12.82,
+            "minMs": 12.68,
+            "maxMs": 12.84
           }
         },
         "resize-reflow": {
-          "medianMs": 133,
+          "medianMs": 136,
           "samplesMs": [
-            134,
-            133,
-            131,
-            133,
-            131
+            137,
+            135,
+            136
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 61.35,
-            "minMs": 55.61,
-            "maxMs": 66.18
+            "medianMs": 59.95,
+            "minMs": 59.7,
+            "maxMs": 60.31
           },
           "scriptMs": {
-            "medianMs": 27.59,
-            "minMs": 25.09,
-            "maxMs": 29.14
+            "medianMs": 27.43,
+            "minMs": 27.12,
+            "maxMs": 27.74
           },
           "styleLayoutMs": {
-            "medianMs": 3.06,
-            "minMs": 2.57,
-            "maxMs": 3.65
+            "medianMs": 3.14,
+            "minMs": 3.13,
+            "maxMs": 3.29
           },
           "paintMs": {
-            "medianMs": 2.5,
-            "minMs": 2.07,
-            "maxMs": 3
+            "medianMs": 2.57,
+            "minMs": 2.52,
+            "maxMs": 2.7
           },
           "frames": {
             "medianMs": 23,
-            "minMs": 21,
+            "minMs": 23,
             "maxMs": 23
           },
           "longestTaskMs": {
-            "medianMs": 17.51,
-            "minMs": 14.69,
-            "maxMs": 20.32
+            "medianMs": 16.47,
+            "minMs": 16.03,
+            "maxMs": 17.05
           }
         },
         "paced-stream": {
-          "medianMs": 1048,
+          "medianMs": 1036,
           "samplesMs": [
-            1052,
-            1038,
-            1048,
-            1049,
-            1039
+            1036,
+            1051,
+            1036
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 134.63,
-            "minMs": 130.56,
-            "maxMs": 147.37
+            "medianMs": 121.7,
+            "minMs": 118.42,
+            "maxMs": 125.9
           },
           "scriptMs": {
-            "medianMs": 50.8,
-            "minMs": 48.26,
-            "maxMs": 53.26
+            "medianMs": 45.51,
+            "minMs": 44.66,
+            "maxMs": 46.63
           },
           "styleLayoutMs": {
-            "medianMs": 47.09,
-            "minMs": 44.25,
-            "maxMs": 53.87
+            "medianMs": 40.32,
+            "minMs": 39.73,
+            "maxMs": 42.39
           },
           "paintMs": {
-            "medianMs": 38.59,
-            "minMs": 37.71,
-            "maxMs": 43.28
+            "medianMs": 34.42,
+            "minMs": 33.03,
+            "maxMs": 35.05
           },
           "frames": {
             "medianMs": 186,
@@ -2200,25 +2612,109 @@
             "maxMs": 186
           },
           "longestTaskMs": {
-            "medianMs": 8.81,
-            "minMs": 8.29,
-            "maxMs": 10.7
+            "medianMs": 8.79,
+            "minMs": 8.75,
+            "maxMs": 8.88
           },
           "p95FrameMs": 17.7,
-          "droppedFrames": 1
+          "droppedFrames": 0
+        },
+        "halfblock-60hz": {
+          "medianMs": 1052,
+          "samplesMs": [
+            1090,
+            1052,
+            1003
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 986.42,
+            "minMs": 985.08,
+            "maxMs": 1011.06
+          },
+          "scriptMs": {
+            "medianMs": 317.74,
+            "minMs": 299.89,
+            "maxMs": 319.88
+          },
+          "styleLayoutMs": {
+            "medianMs": 414.65,
+            "minMs": 406.64,
+            "maxMs": 421.54
+          },
+          "paintMs": {
+            "medianMs": 349.35,
+            "minMs": 347.85,
+            "maxMs": 359
+          },
+          "frames": {
+            "medianMs": 67,
+            "minMs": 67,
+            "maxMs": 67
+          },
+          "longestTaskMs": {
+            "medianMs": 55.55,
+            "minMs": 41.75,
+            "maxMs": 56.5
+          },
+          "p95FrameMs": 48.3,
+          "droppedFrames": 29
+        },
+        "shader-60hz": {
+          "medianMs": 768,
+          "samplesMs": [
+            784,
+            768,
+            753
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 768.7,
+            "minMs": 729.03,
+            "maxMs": 792.38
+          },
+          "scriptMs": {
+            "medianMs": 169.26,
+            "minMs": 165.87,
+            "maxMs": 177.79
+          },
+          "styleLayoutMs": {
+            "medianMs": 359.8,
+            "minMs": 348.8,
+            "maxMs": 380.25
+          },
+          "paintMs": {
+            "medianMs": 282.61,
+            "minMs": 269.79,
+            "maxMs": 290.22
+          },
+          "frames": {
+            "medianMs": 67,
+            "minMs": 67,
+            "maxMs": 67
+          },
+          "longestTaskMs": {
+            "medianMs": 27.82,
+            "minMs": 27.52,
+            "maxMs": 32.96
+          },
+          "p95FrameMs": 36.9,
+          "droppedFrames": 30
         }
       },
       "traceOverheadPct": {
-        "scroll-flood": 24.7,
-        "full-redraw": -6.5,
-        "sgr-tokens": -1.8,
-        "tui-session": -0.3,
-        "unicode-truecolor": 1.2,
-        "resize-reflow": 3.5,
-        "paced-stream": 0.2
+        "scroll-flood": 7.6,
+        "full-redraw": -5.7,
+        "sgr-tokens": 9.6,
+        "tui-session": -11.3,
+        "unicode-truecolor": 12.4,
+        "resize-reflow": 6.7,
+        "paced-stream": 0.6,
+        "halfblock-60hz": -2.6,
+        "shader-60hz": 2.9
       },
-      "mountMs": 13,
-      "heapMB": 70,
+      "mountMs": 12,
+      "heapMB": 93,
       "gzipBytes": 83608,
       "textInDom": true,
       "canvas": false,
@@ -2235,112 +2731,28 @@
           "medianMs": 67,
           "samplesMs": [
             67,
-            68,
             67,
-            67,
-            67
+            66
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 49.58,
-            "minMs": 44.98,
-            "maxMs": 49.91
+            "medianMs": 48.97,
+            "minMs": 47.82,
+            "maxMs": 50.06
           },
           "scriptMs": {
-            "medianMs": 23.27,
-            "minMs": 22.29,
-            "maxMs": 24.08
+            "medianMs": 24.37,
+            "minMs": 23.75,
+            "maxMs": 25.01
           },
           "styleLayoutMs": {
-            "medianMs": 0.17,
-            "minMs": 0.17,
+            "medianMs": 0.19,
+            "minMs": 0.18,
             "maxMs": 0.19
           },
           "paintMs": {
-            "medianMs": 0.33,
-            "minMs": 0.29,
-            "maxMs": 0.38
-          },
-          "frames": {
-            "medianMs": 10,
-            "minMs": 10,
-            "maxMs": 10
-          },
-          "longestTaskMs": {
-            "medianMs": 24.43,
-            "minMs": 21.82,
-            "maxMs": 25.63
-          }
-        },
-        "full-redraw": {
-          "medianMs": 67,
-          "samplesMs": [
-            66,
-            66,
-            68,
-            67,
-            67
-          ],
-          "failures": 0,
-          "cpuMs": {
-            "medianMs": 46.17,
-            "minMs": 45.55,
-            "maxMs": 54.38
-          },
-          "scriptMs": {
-            "medianMs": 23.75,
-            "minMs": 23.19,
-            "maxMs": 27.65
-          },
-          "styleLayoutMs": {
-            "medianMs": 0.1,
-            "minMs": 0.09,
-            "maxMs": 0.1
-          },
-          "paintMs": {
-            "medianMs": 0.24,
-            "minMs": 0.22,
-            "maxMs": 0.27
-          },
-          "frames": {
-            "medianMs": 10,
-            "minMs": 10,
-            "maxMs": 10
-          },
-          "longestTaskMs": {
-            "medianMs": 21.79,
-            "minMs": 21.27,
-            "maxMs": 23.53
-          }
-        },
-        "sgr-tokens": {
-          "medianMs": 67,
-          "samplesMs": [
-            67,
-            67,
-            66,
-            67,
-            83
-          ],
-          "failures": 0,
-          "cpuMs": {
-            "medianMs": 48.57,
-            "minMs": 47.19,
-            "maxMs": 62.02
-          },
-          "scriptMs": {
-            "medianMs": 26.12,
-            "minMs": 25.64,
-            "maxMs": 28.12
-          },
-          "styleLayoutMs": {
-            "medianMs": 0.17,
-            "minMs": 0.16,
-            "maxMs": 0.21
-          },
-          "paintMs": {
-            "medianMs": 0.34,
-            "minMs": 0.31,
+            "medianMs": 0.35,
+            "minMs": 0.34,
             "maxMs": 0.36
           },
           "frames": {
@@ -2349,40 +2761,116 @@
             "maxMs": 10
           },
           "longestTaskMs": {
-            "medianMs": 21.42,
-            "minMs": 20.65,
-            "maxMs": 33.04
+            "medianMs": 23.41,
+            "minMs": 22.92,
+            "maxMs": 23.91
+          }
+        },
+        "full-redraw": {
+          "medianMs": 67,
+          "samplesMs": [
+            67,
+            66,
+            67
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 48.14,
+            "minMs": 47.1,
+            "maxMs": 49.08
+          },
+          "scriptMs": {
+            "medianMs": 25.01,
+            "minMs": 23.57,
+            "maxMs": 25.93
+          },
+          "styleLayoutMs": {
+            "medianMs": 0.1,
+            "minMs": 0.1,
+            "maxMs": 0.11
+          },
+          "paintMs": {
+            "medianMs": 0.24,
+            "minMs": 0.23,
+            "maxMs": 0.25
+          },
+          "frames": {
+            "medianMs": 10,
+            "minMs": 10,
+            "maxMs": 10
+          },
+          "longestTaskMs": {
+            "medianMs": 22.41,
+            "minMs": 22.37,
+            "maxMs": 22.42
+          }
+        },
+        "sgr-tokens": {
+          "medianMs": 67,
+          "samplesMs": [
+            67,
+            67,
+            66
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 47.77,
+            "minMs": 47.5,
+            "maxMs": 47.87
+          },
+          "scriptMs": {
+            "medianMs": 26.42,
+            "minMs": 26.31,
+            "maxMs": 26.86
+          },
+          "styleLayoutMs": {
+            "medianMs": 0.18,
+            "minMs": 0.17,
+            "maxMs": 0.18
+          },
+          "paintMs": {
+            "medianMs": 0.35,
+            "minMs": 0.32,
+            "maxMs": 0.37
+          },
+          "frames": {
+            "medianMs": 10,
+            "minMs": 10,
+            "maxMs": 10
+          },
+          "longestTaskMs": {
+            "medianMs": 20.22,
+            "minMs": 20.15,
+            "maxMs": 20.51
           }
         },
         "tui-session": {
           "medianMs": 67,
           "samplesMs": [
+            66,
             67,
-            67,
-            67,
-            67,
-            67
+            68
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 30.69,
-            "minMs": 28.42,
-            "maxMs": 36.78
+            "medianMs": 29.79,
+            "minMs": 29.66,
+            "maxMs": 32.28
           },
           "scriptMs": {
-            "medianMs": 7.61,
-            "minMs": 7.31,
-            "maxMs": 9.21
+            "medianMs": 7.7,
+            "minMs": 7.64,
+            "maxMs": 8.58
           },
           "styleLayoutMs": {
             "medianMs": 0.1,
-            "minMs": 0.09,
-            "maxMs": 0.16
+            "minMs": 0.1,
+            "maxMs": 0.12
           },
           "paintMs": {
-            "medianMs": 0.22,
-            "minMs": 0.22,
-            "maxMs": 0.27
+            "medianMs": 0.23,
+            "minMs": 0.23,
+            "maxMs": 0.29
           },
           "frames": {
             "medianMs": 10,
@@ -2390,40 +2878,38 @@
             "maxMs": 10
           },
           "longestTaskMs": {
-            "medianMs": 22.51,
-            "minMs": 20.41,
-            "maxMs": 24.82
+            "medianMs": 21.44,
+            "minMs": 21.26,
+            "maxMs": 22.8
           }
         },
         "unicode-truecolor": {
-          "medianMs": 134,
+          "medianMs": 133,
           "samplesMs": [
             134,
             133,
-            133,
-            134,
-            134
+            133
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 118.86,
-            "minMs": 115.11,
-            "maxMs": 125.16
+            "medianMs": 119.24,
+            "minMs": 116.74,
+            "maxMs": 120.04
           },
           "scriptMs": {
-            "medianMs": 89.58,
-            "minMs": 85.3,
-            "maxMs": 94.65
+            "medianMs": 91.09,
+            "minMs": 88.44,
+            "maxMs": 92.5
           },
           "styleLayoutMs": {
-            "medianMs": 0.18,
-            "minMs": 0.18,
-            "maxMs": 0.49
+            "medianMs": 0.17,
+            "minMs": 0.17,
+            "maxMs": 0.18
           },
           "paintMs": {
-            "medianMs": 0.38,
-            "minMs": 0.35,
-            "maxMs": 0.61
+            "medianMs": 0.34,
+            "minMs": 0.33,
+            "maxMs": 0.35
           },
           "frames": {
             "medianMs": 10,
@@ -2431,40 +2917,38 @@
             "maxMs": 10
           },
           "longestTaskMs": {
-            "medianMs": 78.66,
-            "minMs": 74.61,
-            "maxMs": 83.72
+            "medianMs": 80.56,
+            "minMs": 78.43,
+            "maxMs": 81.14
           }
         },
         "resize-reflow": {
           "medianMs": 155,
           "samplesMs": [
             154,
-            152,
-            155,
             155,
             155
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 53.05,
-            "minMs": 50.69,
-            "maxMs": 56.88
+            "medianMs": 53.81,
+            "minMs": 50.32,
+            "maxMs": 54.72
           },
           "scriptMs": {
-            "medianMs": 41.25,
-            "minMs": 38.15,
-            "maxMs": 41.85
+            "medianMs": 40.82,
+            "minMs": 38.39,
+            "maxMs": 42.08
           },
           "styleLayoutMs": {
-            "medianMs": 1.37,
-            "minMs": 1.12,
-            "maxMs": 1.87
+            "medianMs": 1.25,
+            "minMs": 1.24,
+            "maxMs": 1.4
           },
           "paintMs": {
             "medianMs": 1.17,
-            "minMs": 1.06,
-            "maxMs": 1.63
+            "minMs": 1.1,
+            "maxMs": 1.2
           },
           "frames": {
             "medianMs": 20,
@@ -2472,9 +2956,9 @@
             "maxMs": 20
           },
           "longestTaskMs": {
-            "medianMs": 10.95,
-            "minMs": 10.28,
-            "maxMs": 11.18
+            "medianMs": 10.31,
+            "minMs": 10.27,
+            "maxMs": 10.7
           }
         },
         "paced-stream": {
@@ -2482,30 +2966,28 @@
           "samplesMs": [
             1117,
             1117,
-            5417,
-            1116,
-            1134
+            1116
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 232.56,
-            "minMs": 224.28,
-            "maxMs": 251.93
+            "medianMs": 219.23,
+            "minMs": 217.2,
+            "maxMs": 227.2
           },
           "scriptMs": {
-            "medianMs": 204.92,
-            "minMs": 199.02,
-            "maxMs": 213.73
+            "medianMs": 192.76,
+            "minMs": 188.3,
+            "maxMs": 198.59
           },
           "styleLayoutMs": {
-            "medianMs": 5.25,
-            "minMs": 4.48,
-            "maxMs": 7.59
+            "medianMs": 5.3,
+            "minMs": 5.03,
+            "maxMs": 5.81
           },
           "paintMs": {
-            "medianMs": 8.05,
-            "minMs": 7.24,
-            "maxMs": 10.7
+            "medianMs": 8.18,
+            "minMs": 7.37,
+            "maxMs": 8.64
           },
           "frames": {
             "medianMs": 130,
@@ -2513,25 +2995,109 @@
             "maxMs": 130
           },
           "longestTaskMs": {
-            "medianMs": 70.24,
-            "minMs": 67.83,
-            "maxMs": 72.36
+            "medianMs": 70.61,
+            "minMs": 70.6,
+            "maxMs": 72.19
           },
           "p95FrameMs": 17.6,
+          "droppedFrames": 1
+        },
+        "halfblock-60hz": {
+          "medianMs": 567,
+          "samplesMs": [
+            567,
+            567,
+            567
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 116.32,
+            "minMs": 114.24,
+            "maxMs": 118.18
+          },
+          "scriptMs": {
+            "medianMs": 61.22,
+            "minMs": 60.08,
+            "maxMs": 67.35
+          },
+          "styleLayoutMs": {
+            "medianMs": 0.28,
+            "minMs": 0.27,
+            "maxMs": 0.29
+          },
+          "paintMs": {
+            "medianMs": 2.1,
+            "minMs": 1.93,
+            "maxMs": 2.23
+          },
+          "frames": {
+            "medianMs": 70,
+            "minMs": 70,
+            "maxMs": 70
+          },
+          "longestTaskMs": {
+            "medianMs": 5.61,
+            "minMs": 5.51,
+            "maxMs": 5.76
+          },
+          "p95FrameMs": 17.6,
+          "droppedFrames": 1
+        },
+        "shader-60hz": {
+          "medianMs": 567,
+          "samplesMs": [
+            567,
+            567,
+            567
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 123.69,
+            "minMs": 122.01,
+            "maxMs": 129.6
+          },
+          "scriptMs": {
+            "medianMs": 93.01,
+            "minMs": 91.75,
+            "maxMs": 96.49
+          },
+          "styleLayoutMs": {
+            "medianMs": 0.3,
+            "minMs": 0.3,
+            "maxMs": 0.3
+          },
+          "paintMs": {
+            "medianMs": 2.27,
+            "minMs": 2.17,
+            "maxMs": 2.43
+          },
+          "frames": {
+            "medianMs": 70,
+            "minMs": 70,
+            "maxMs": 70
+          },
+          "longestTaskMs": {
+            "medianMs": 11.27,
+            "minMs": 10.68,
+            "maxMs": 11.63
+          },
+          "p95FrameMs": 18,
           "droppedFrames": 1
         }
       },
       "traceOverheadPct": {
-        "scroll-flood": -0.9,
-        "full-redraw": 1.1,
-        "sgr-tokens": 0,
-        "tui-session": -0.3,
-        "unicode-truecolor": -0.7,
-        "resize-reflow": -1.5,
-        "paced-stream": 0
+        "scroll-flood": 0,
+        "full-redraw": -0.7,
+        "sgr-tokens": -0.7,
+        "tui-session": 1.2,
+        "unicode-truecolor": 0.4,
+        "resize-reflow": 0,
+        "paced-stream": 0,
+        "halfblock-60hz": 0.1,
+        "shader-60hz": 0
       },
-      "mountMs": 2114,
-      "heapMB": 103,
+      "mountMs": 2331,
+      "heapMB": 125,
       "gzipBytes": 720927,
       "textInDom": false,
       "canvas": true,
@@ -2545,24 +3111,22 @@
       "grid": "120x40",
       "timings": {
         "scroll-flood": {
-          "medianMs": 111,
+          "medianMs": 105,
           "samplesMs": [
-            111,
-            110,
-            111,
-            111,
-            111
+            105,
+            105,
+            105
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 81.6,
-            "minMs": 78.6,
-            "maxMs": 83.24
+            "medianMs": 81.57,
+            "minMs": 80.2,
+            "maxMs": 82.15
           },
           "scriptMs": {
-            "medianMs": 1.72,
-            "minMs": 1.6,
-            "maxMs": 1.89
+            "medianMs": 1.62,
+            "minMs": 1.59,
+            "maxMs": 1.65
           },
           "styleLayoutMs": {
             "medianMs": 0,
@@ -2570,9 +3134,9 @@
             "maxMs": 0
           },
           "paintMs": {
-            "medianMs": 0.39,
+            "medianMs": 0.37,
             "minMs": 0.37,
-            "maxMs": 0.46
+            "maxMs": 0.41
           },
           "frames": {
             "medianMs": 5,
@@ -2580,153 +3144,28 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 79.52,
-            "minMs": 76.22,
-            "maxMs": 80.81
+            "medianMs": 79.4,
+            "minMs": 78.09,
+            "maxMs": 79.89
           }
         },
         "full-redraw": {
-          "medianMs": 77,
+          "medianMs": 72,
           "samplesMs": [
-            75,
-            77,
-            77,
-            78,
-            78
+            83,
+            72,
+            70
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 52.21,
-            "minMs": 50.63,
-            "maxMs": 56.15
+            "medianMs": 52.08,
+            "minMs": 50.72,
+            "maxMs": 53.05
           },
           "scriptMs": {
-            "medianMs": 1.83,
-            "minMs": 1.65,
-            "maxMs": 1.93
-          },
-          "styleLayoutMs": {
-            "medianMs": 0,
-            "minMs": 0,
-            "maxMs": 0
-          },
-          "paintMs": {
-            "medianMs": 0.41,
-            "minMs": 0.4,
-            "maxMs": 0.45
-          },
-          "frames": {
-            "medianMs": 5,
-            "minMs": 5,
-            "maxMs": 5
-          },
-          "longestTaskMs": {
-            "medianMs": 49.85,
-            "minMs": 47.96,
-            "maxMs": 53.48
-          }
-        },
-        "sgr-tokens": {
-          "medianMs": 44,
-          "samplesMs": [
-            45,
-            42,
-            43,
-            44,
-            45
-          ],
-          "failures": 0,
-          "cpuMs": {
-            "medianMs": 24.51,
-            "minMs": 23.27,
-            "maxMs": 27.71
-          },
-          "scriptMs": {
-            "medianMs": 2.88,
-            "minMs": 2.73,
-            "maxMs": 3.22
-          },
-          "styleLayoutMs": {
-            "medianMs": 0,
-            "minMs": 0,
-            "maxMs": 0
-          },
-          "paintMs": {
-            "medianMs": 0.41,
-            "minMs": 0.38,
-            "maxMs": 0.83
-          },
-          "frames": {
-            "medianMs": 5,
-            "minMs": 5,
-            "maxMs": 5
-          },
-          "longestTaskMs": {
-            "medianMs": 21.1,
-            "minMs": 19.76,
-            "maxMs": 23.85
-          }
-        },
-        "tui-session": {
-          "medianMs": 42,
-          "samplesMs": [
-            42,
-            42,
-            42,
-            45,
-            44
-          ],
-          "failures": 0,
-          "cpuMs": {
-            "medianMs": 22.76,
-            "minMs": 21.65,
-            "maxMs": 25.48
-          },
-          "scriptMs": {
-            "medianMs": 1.12,
-            "minMs": 0.99,
-            "maxMs": 1.66
-          },
-          "styleLayoutMs": {
-            "medianMs": 0,
-            "minMs": 0,
-            "maxMs": 0
-          },
-          "paintMs": {
-            "medianMs": 0.38,
-            "minMs": 0.35,
-            "maxMs": 0.71
-          },
-          "frames": {
-            "medianMs": 5,
-            "minMs": 5,
-            "maxMs": 5
-          },
-          "longestTaskMs": {
-            "medianMs": 21.28,
-            "minMs": 20.11,
-            "maxMs": 22.93
-          }
-        },
-        "unicode-truecolor": {
-          "medianMs": 61,
-          "samplesMs": [
-            58,
-            62,
-            60,
-            61,
-            61
-          ],
-          "failures": 0,
-          "cpuMs": {
-            "medianMs": 45.47,
-            "minMs": 42.34,
-            "maxMs": 46.73
-          },
-          "scriptMs": {
-            "medianMs": 14.34,
-            "minMs": 13.08,
-            "maxMs": 14.48
+            "medianMs": 1.75,
+            "minMs": 1.59,
+            "maxMs": 1.78
           },
           "styleLayoutMs": {
             "medianMs": 0,
@@ -2736,6 +3175,45 @@
           "paintMs": {
             "medianMs": 0.39,
             "minMs": 0.38,
+            "maxMs": 0.47
+          },
+          "frames": {
+            "medianMs": 5,
+            "minMs": 5,
+            "maxMs": 5
+          },
+          "longestTaskMs": {
+            "medianMs": 49.36,
+            "minMs": 48.47,
+            "maxMs": 50.6
+          }
+        },
+        "sgr-tokens": {
+          "medianMs": 54,
+          "samplesMs": [
+            55,
+            39,
+            54
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 24.78,
+            "minMs": 24.73,
+            "maxMs": 25.67
+          },
+          "scriptMs": {
+            "medianMs": 2.85,
+            "minMs": 2.85,
+            "maxMs": 2.97
+          },
+          "styleLayoutMs": {
+            "medianMs": 0,
+            "minMs": 0,
+            "maxMs": 0
+          },
+          "paintMs": {
+            "medianMs": 0.4,
+            "minMs": 0.39,
             "maxMs": 0.4
           },
           "frames": {
@@ -2744,71 +3222,28 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 30.51,
-            "minMs": 28.74,
-            "maxMs": 32.14
+            "medianMs": 21.29,
+            "minMs": 21.19,
+            "maxMs": 22.26
           }
         },
-        "resize-reflow": {
-          "medianMs": 126,
+        "tui-session": {
+          "medianMs": 54,
           "samplesMs": [
-            127,
-            126,
-            125,
-            127,
-            124
+            54,
+            55,
+            54
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 38.15,
-            "minMs": 35.58,
-            "maxMs": 52.77
+            "medianMs": 23.65,
+            "minMs": 23.36,
+            "maxMs": 23.74
           },
           "scriptMs": {
-            "medianMs": 3.88,
-            "minMs": 3.42,
-            "maxMs": 5.13
-          },
-          "styleLayoutMs": {
-            "medianMs": 0.41,
-            "minMs": 0.4,
-            "maxMs": 0.65
-          },
-          "paintMs": {
-            "medianMs": 0.99,
-            "minMs": 0.88,
-            "maxMs": 1.53
-          },
-          "frames": {
-            "medianMs": 15,
-            "minMs": 15,
-            "maxMs": 15
-          },
-          "longestTaskMs": {
-            "medianMs": 12.95,
-            "minMs": 12.55,
-            "maxMs": 19.45
-          }
-        },
-        "paced-stream": {
-          "medianMs": 1044,
-          "samplesMs": [
-            1045,
-            1039,
-            1044,
-            1044,
-            1043
-          ],
-          "failures": 0,
-          "cpuMs": {
-            "medianMs": 41.5,
-            "minMs": 39.94,
-            "maxMs": 52.98
-          },
-          "scriptMs": {
-            "medianMs": 22.3,
-            "minMs": 21.84,
-            "maxMs": 28.04
+            "medianMs": 1.05,
+            "minMs": 1.03,
+            "maxMs": 1.06
           },
           "styleLayoutMs": {
             "medianMs": 0,
@@ -2816,9 +3251,126 @@
             "maxMs": 0
           },
           "paintMs": {
-            "medianMs": 4.4,
-            "minMs": 3.93,
-            "maxMs": 5.96
+            "medianMs": 0.4,
+            "minMs": 0.38,
+            "maxMs": 0.41
+          },
+          "frames": {
+            "medianMs": 5,
+            "minMs": 5,
+            "maxMs": 5
+          },
+          "longestTaskMs": {
+            "medianMs": 21.99,
+            "minMs": 21.83,
+            "maxMs": 22.09
+          }
+        },
+        "unicode-truecolor": {
+          "medianMs": 54,
+          "samplesMs": [
+            54,
+            53,
+            56
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 44.86,
+            "minMs": 44.57,
+            "maxMs": 45.87
+          },
+          "scriptMs": {
+            "medianMs": 14.07,
+            "minMs": 13.99,
+            "maxMs": 15.14
+          },
+          "styleLayoutMs": {
+            "medianMs": 0,
+            "minMs": 0,
+            "maxMs": 0
+          },
+          "paintMs": {
+            "medianMs": 0.39,
+            "minMs": 0.39,
+            "maxMs": 0.4
+          },
+          "frames": {
+            "medianMs": 5,
+            "minMs": 5,
+            "maxMs": 5
+          },
+          "longestTaskMs": {
+            "medianMs": 30.11,
+            "minMs": 30.06,
+            "maxMs": 30.24
+          }
+        },
+        "resize-reflow": {
+          "medianMs": 121,
+          "samplesMs": [
+            121,
+            121,
+            119
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 38.29,
+            "minMs": 38.24,
+            "maxMs": 39.07
+          },
+          "scriptMs": {
+            "medianMs": 3.88,
+            "minMs": 3.7,
+            "maxMs": 3.9
+          },
+          "styleLayoutMs": {
+            "medianMs": 0.41,
+            "minMs": 0.4,
+            "maxMs": 0.43
+          },
+          "paintMs": {
+            "medianMs": 0.89,
+            "minMs": 0.86,
+            "maxMs": 0.96
+          },
+          "frames": {
+            "medianMs": 15,
+            "minMs": 15,
+            "maxMs": 15
+          },
+          "longestTaskMs": {
+            "medianMs": 13.59,
+            "minMs": 13.57,
+            "maxMs": 13.64
+          }
+        },
+        "paced-stream": {
+          "medianMs": 1036,
+          "samplesMs": [
+            1038,
+            1036,
+            1036
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 39.11,
+            "minMs": 37.88,
+            "maxMs": 42.12
+          },
+          "scriptMs": {
+            "medianMs": 21.74,
+            "minMs": 21.01,
+            "maxMs": 23.28
+          },
+          "styleLayoutMs": {
+            "medianMs": 0,
+            "minMs": 0,
+            "maxMs": 0
+          },
+          "paintMs": {
+            "medianMs": 4.13,
+            "minMs": 4.05,
+            "maxMs": 4.28
           },
           "frames": {
             "medianMs": 125,
@@ -2826,25 +3378,109 @@
             "maxMs": 125
           },
           "longestTaskMs": {
-            "medianMs": 11.4,
-            "minMs": 9.72,
-            "maxMs": 13.94
+            "medianMs": 11.21,
+            "minMs": 11.05,
+            "maxMs": 12.5
+          },
+          "p95FrameMs": 17.4,
+          "droppedFrames": 0
+        },
+        "halfblock-60hz": {
+          "medianMs": 538,
+          "samplesMs": [
+            538,
+            536,
+            555
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 60.01,
+            "minMs": 58.76,
+            "maxMs": 62.83
+          },
+          "scriptMs": {
+            "medianMs": 8.22,
+            "minMs": 7.8,
+            "maxMs": 8.83
+          },
+          "styleLayoutMs": {
+            "medianMs": 0,
+            "minMs": 0,
+            "maxMs": 0
+          },
+          "paintMs": {
+            "medianMs": 2.26,
+            "minMs": 2.19,
+            "maxMs": 2.73
+          },
+          "frames": {
+            "medianMs": 65,
+            "minMs": 65,
+            "maxMs": 65
+          },
+          "longestTaskMs": {
+            "medianMs": 3.53,
+            "minMs": 3.51,
+            "maxMs": 3.62
+          },
+          "p95FrameMs": 17.3,
+          "droppedFrames": 0
+        },
+        "shader-60hz": {
+          "medianMs": 539,
+          "samplesMs": [
+            539,
+            537,
+            539
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 48.83,
+            "minMs": 47.41,
+            "maxMs": 48.87
+          },
+          "scriptMs": {
+            "medianMs": 16,
+            "minMs": 15.73,
+            "maxMs": 16.46
+          },
+          "styleLayoutMs": {
+            "medianMs": 0,
+            "minMs": 0,
+            "maxMs": 0
+          },
+          "paintMs": {
+            "medianMs": 2.36,
+            "minMs": 2.19,
+            "maxMs": 2.61
+          },
+          "frames": {
+            "medianMs": 65,
+            "minMs": 65,
+            "maxMs": 65
+          },
+          "longestTaskMs": {
+            "medianMs": 11.14,
+            "minMs": 10.84,
+            "maxMs": 11.59
           },
           "p95FrameMs": 17.6,
-          "droppedFrames": 1
+          "droppedFrames": 0
         }
       },
       "traceOverheadPct": {
-        "scroll-flood": -10.7,
-        "full-redraw": 6.8,
-        "sgr-tokens": 12.2,
-        "tui-session": 14.9,
-        "unicode-truecolor": -9.3,
-        "resize-reflow": 5.2,
-        "paced-stream": -0.6
+        "scroll-flood": 5.3,
+        "full-redraw": 2.2,
+        "sgr-tokens": -18.6,
+        "tui-session": -9.8,
+        "unicode-truecolor": -0.2,
+        "resize-reflow": 4.5,
+        "paced-stream": -0.7,
+        "halfblock-60hz": -2,
+        "shader-60hz": -2.3
       },
-      "mountMs": 23,
-      "heapMB": 55,
+      "mountMs": 27,
+      "heapMB": 77,
       "gzipBytes": 67387,
       "textInDom": false,
       "canvas": true,
@@ -2858,34 +3494,32 @@
       "grid": "120x40",
       "timings": {
         "scroll-flood": {
-          "medianMs": 142,
+          "medianMs": 150,
           "samplesMs": [
-            149,
-            142,
-            133,
-            142,
-            144
+            150,
+            139,
+            150
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 118.4,
-            "minMs": 116.23,
-            "maxMs": 134.09
+            "medianMs": 118.29,
+            "minMs": 118.16,
+            "maxMs": 119.03
           },
           "scriptMs": {
-            "medianMs": 3.51,
-            "minMs": 3.12,
-            "maxMs": 3.55
+            "medianMs": 3.29,
+            "minMs": 3.29,
+            "maxMs": 3.41
           },
           "styleLayoutMs": {
-            "medianMs": 0.16,
+            "medianMs": 0.17,
             "minMs": 0.16,
-            "maxMs": 0.18
+            "maxMs": 0.17
           },
           "paintMs": {
-            "medianMs": 0.84,
-            "minMs": 0.79,
-            "maxMs": 0.89
+            "medianMs": 0.85,
+            "minMs": 0.85,
+            "maxMs": 0.87
           },
           "frames": {
             "medianMs": 5,
@@ -2893,40 +3527,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 113.87,
-            "minMs": 112.05,
-            "maxMs": 129.58
+            "medianMs": 113.94,
+            "minMs": 113.9,
+            "maxMs": 114.76
           }
         },
         "full-redraw": {
-          "medianMs": 142,
+          "medianMs": 149,
           "samplesMs": [
+            149,
             139,
-            140,
-            144,
-            143,
-            142
+            150
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 118.57,
-            "minMs": 117.13,
-            "maxMs": 124.57
+            "medianMs": 120.46,
+            "minMs": 120.27,
+            "maxMs": 123.09
           },
           "scriptMs": {
-            "medianMs": 3.58,
-            "minMs": 3.44,
-            "maxMs": 3.94
+            "medianMs": 3.86,
+            "minMs": 3.69,
+            "maxMs": 3.9
           },
           "styleLayoutMs": {
             "medianMs": 0.1,
             "minMs": 0.1,
-            "maxMs": 0.12
+            "maxMs": 0.11
           },
           "paintMs": {
-            "medianMs": 0.97,
-            "minMs": 0.94,
-            "maxMs": 1.16
+            "medianMs": 1.05,
+            "minMs": 1.03,
+            "maxMs": 1.05
           },
           "frames": {
             "medianMs": 5,
@@ -2934,40 +3566,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 114.15,
-            "minMs": 112.62,
-            "maxMs": 119.64
+            "medianMs": 115.44,
+            "minMs": 115.41,
+            "maxMs": 118.09
           }
         },
         "sgr-tokens": {
-          "medianMs": 60,
+          "medianMs": 50,
           "samplesMs": [
-            60,
-            60,
-            58,
-            60,
-            59
+            50,
+            56,
+            50
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 38.53,
-            "minMs": 35.5,
-            "maxMs": 40.62
+            "medianMs": 37.73,
+            "minMs": 37.63,
+            "maxMs": 38.39
           },
           "scriptMs": {
-            "medianMs": 5.89,
-            "minMs": 5.48,
-            "maxMs": 6.27
+            "medianMs": 5.72,
+            "minMs": 5.71,
+            "maxMs": 5.86
           },
           "styleLayoutMs": {
-            "medianMs": 0.18,
+            "medianMs": 0.17,
             "minMs": 0.16,
-            "maxMs": 0.18
+            "maxMs": 0.17
           },
           "paintMs": {
-            "medianMs": 1.84,
-            "minMs": 1.62,
-            "maxMs": 1.93
+            "medianMs": 1.77,
+            "minMs": 1.75,
+            "maxMs": 1.86
           },
           "frames": {
             "medianMs": 5,
@@ -2975,40 +3605,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 30.56,
-            "minMs": 28.23,
-            "maxMs": 32.65
+            "medianMs": 29.94,
+            "minMs": 29.93,
+            "maxMs": 30.85
           }
         },
         "tui-session": {
-          "medianMs": 75,
+          "medianMs": 67,
           "samplesMs": [
             67,
-            74,
-            76,
-            75,
-            75
+            67,
+            67
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 47.06,
-            "minMs": 46.45,
-            "maxMs": 50.9
+            "medianMs": 49.2,
+            "minMs": 48.84,
+            "maxMs": 49.39
           },
           "scriptMs": {
-            "medianMs": 2.34,
-            "minMs": 2.25,
-            "maxMs": 2.42
+            "medianMs": 2.35,
+            "minMs": 2.31,
+            "maxMs": 2.44
           },
           "styleLayoutMs": {
             "medianMs": 0.1,
-            "minMs": 0.09,
+            "minMs": 0.1,
             "maxMs": 0.1
           },
           "paintMs": {
-            "medianMs": 0.57,
-            "minMs": 0.52,
-            "maxMs": 0.58
+            "medianMs": 0.56,
+            "minMs": 0.54,
+            "maxMs": 0.61
           },
           "frames": {
             "medianMs": 5,
@@ -3016,40 +3644,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 44.16,
-            "minMs": 43.62,
-            "maxMs": 47.89
+            "medianMs": 46.29,
+            "minMs": 45.91,
+            "maxMs": 46.31
           }
         },
         "unicode-truecolor": {
-          "medianMs": 76,
+          "medianMs": 73,
           "samplesMs": [
-            76,
-            78,
-            83,
-            76,
-            76
+            72,
+            73,
+            83
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 74.49,
-            "minMs": 71.11,
-            "maxMs": 80.03
+            "medianMs": 72.38,
+            "minMs": 72.35,
+            "maxMs": 72.67
           },
           "scriptMs": {
-            "medianMs": 13.84,
-            "minMs": 12.61,
-            "maxMs": 16.29
+            "medianMs": 13.12,
+            "minMs": 13.06,
+            "maxMs": 13.7
           },
           "styleLayoutMs": {
-            "medianMs": 0.18,
+            "medianMs": 0.17,
             "minMs": 0.17,
-            "maxMs": 0.2
+            "maxMs": 0.17
           },
           "paintMs": {
-            "medianMs": 5.02,
-            "minMs": 4.75,
-            "maxMs": 6.56
+            "medianMs": 4.75,
+            "minMs": 4.69,
+            "maxMs": 4.78
           },
           "frames": {
             "medianMs": 5,
@@ -3057,40 +3683,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 56.18,
-            "minMs": 53.22,
-            "maxMs": 57.45
+            "medianMs": 54.37,
+            "minMs": 53.81,
+            "maxMs": 54.66
           }
         },
         "resize-reflow": {
-          "medianMs": 127,
+          "medianMs": 133,
           "samplesMs": [
+            127,
             133,
-            134,
-            125,
-            126,
-            127
+            133
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 29.7,
-            "minMs": 29.19,
-            "maxMs": 34.4
+            "medianMs": 31.19,
+            "minMs": 30.91,
+            "maxMs": 31.41
           },
           "scriptMs": {
-            "medianMs": 1.79,
-            "minMs": 1.71,
-            "maxMs": 1.8
+            "medianMs": 1.69,
+            "minMs": 1.61,
+            "maxMs": 1.7
           },
           "styleLayoutMs": {
-            "medianMs": 0.24,
-            "minMs": 0.22,
-            "maxMs": 0.49
+            "medianMs": 0.25,
+            "minMs": 0.24,
+            "maxMs": 0.28
           },
           "paintMs": {
-            "medianMs": 1.89,
-            "minMs": 1.74,
-            "maxMs": 2.3
+            "medianMs": 1.97,
+            "minMs": 1.94,
+            "maxMs": 1.98
           },
           "frames": {
             "medianMs": 10,
@@ -3098,40 +3722,38 @@
             "maxMs": 10
           },
           "longestTaskMs": {
-            "medianMs": 13.01,
-            "minMs": 12.65,
-            "maxMs": 15.47
+            "medianMs": 14.09,
+            "minMs": 13.96,
+            "maxMs": 14.56
           }
         },
         "paced-stream": {
-          "medianMs": 1043,
+          "medianMs": 1050,
           "samplesMs": [
-            1043,
-            1040,
-            1042,
-            1043,
-            1043
+            1051,
+            1049,
+            1050
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 138.5,
-            "minMs": 135.35,
-            "maxMs": 158.54
+            "medianMs": 128.04,
+            "minMs": 127.53,
+            "maxMs": 129.56
           },
           "scriptMs": {
-            "medianMs": 100.28,
-            "minMs": 96.83,
-            "maxMs": 110.57
+            "medianMs": 89.9,
+            "minMs": 89.68,
+            "maxMs": 91
           },
           "styleLayoutMs": {
-            "medianMs": 2.81,
-            "minMs": 2.19,
-            "maxMs": 4.46
+            "medianMs": 2.85,
+            "minMs": 2.8,
+            "maxMs": 2.92
           },
           "paintMs": {
-            "medianMs": 19.75,
-            "minMs": 18.91,
-            "maxMs": 24.09
+            "medianMs": 18.63,
+            "minMs": 18.52,
+            "maxMs": 19.16
           },
           "frames": {
             "medianMs": 125,
@@ -3139,25 +3761,109 @@
             "maxMs": 125
           },
           "longestTaskMs": {
-            "medianMs": 12.01,
-            "minMs": 11.66,
-            "maxMs": 19.31
+            "medianMs": 13.12,
+            "minMs": 12.7,
+            "maxMs": 13.15
           },
           "p95FrameMs": 17.5,
-          "droppedFrames": 0
+          "droppedFrames": 1
+        },
+        "halfblock-60hz": {
+          "medianMs": 550,
+          "samplesMs": [
+            550,
+            550,
+            550
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 475.85,
+            "minMs": 469.58,
+            "maxMs": 505.34
+          },
+          "scriptMs": {
+            "medianMs": 310.96,
+            "minMs": 306.26,
+            "maxMs": 330.04
+          },
+          "styleLayoutMs": {
+            "medianMs": 0.59,
+            "minMs": 0.56,
+            "maxMs": 0.66
+          },
+          "paintMs": {
+            "medianMs": 86.01,
+            "minMs": 85.32,
+            "maxMs": 92.07
+          },
+          "frames": {
+            "medianMs": 65,
+            "minMs": 65,
+            "maxMs": 65
+          },
+          "longestTaskMs": {
+            "medianMs": 19.46,
+            "minMs": 19.07,
+            "maxMs": 20.97
+          },
+          "p95FrameMs": 18.6,
+          "droppedFrames": 1
+        },
+        "shader-60hz": {
+          "medianMs": 550,
+          "samplesMs": [
+            550,
+            550,
+            549
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 344.11,
+            "minMs": 340.81,
+            "maxMs": 345.51
+          },
+          "scriptMs": {
+            "medianMs": 229.76,
+            "minMs": 228.19,
+            "maxMs": 229.85
+          },
+          "styleLayoutMs": {
+            "medianMs": 0.59,
+            "minMs": 0.55,
+            "maxMs": 0.61
+          },
+          "paintMs": {
+            "medianMs": 77.11,
+            "minMs": 76.23,
+            "maxMs": 78.57
+          },
+          "frames": {
+            "medianMs": 65,
+            "minMs": 65,
+            "maxMs": 65
+          },
+          "longestTaskMs": {
+            "medianMs": 24.64,
+            "minMs": 24.15,
+            "maxMs": 24.82
+          },
+          "p95FrameMs": 17.9,
+          "droppedFrames": 1
         }
       },
       "traceOverheadPct": {
-        "scroll-flood": -1,
-        "full-redraw": -0.6,
-        "sgr-tokens": -15.7,
-        "tui-session": -0.8,
-        "unicode-truecolor": 9.5,
-        "resize-reflow": 3.8,
-        "paced-stream": -0.1
+        "scroll-flood": -11.1,
+        "full-redraw": -0.1,
+        "sgr-tokens": -0.4,
+        "tui-session": -0.9,
+        "unicode-truecolor": 13.4,
+        "resize-reflow": -4.2,
+        "paced-stream": -0.4,
+        "halfblock-60hz": -0.9,
+        "shader-60hz": -0.3
       },
-      "mountMs": 41,
-      "heapMB": 53,
+      "mountMs": 48,
+      "heapMB": 76,
       "gzipBytes": 221431,
       "textInDom": false,
       "canvas": true,
@@ -3171,34 +3877,32 @@
       "grid": "120x40",
       "timings": {
         "scroll-flood": {
-          "medianMs": 697,
+          "medianMs": 738,
           "samplesMs": [
-            721,
-            706,
-            697,
-            692,
-            692
+            738,
+            722,
+            745
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 679.75,
-            "minMs": 660.59,
-            "maxMs": 917.68
+            "medianMs": 700.06,
+            "minMs": 684.9,
+            "maxMs": 715.02
           },
           "scriptMs": {
-            "medianMs": 3.61,
-            "minMs": 3.47,
-            "maxMs": 3.8
+            "medianMs": 3.65,
+            "minMs": 3.5,
+            "maxMs": 3.69
           },
           "styleLayoutMs": {
-            "medianMs": 0.32,
-            "minMs": 0.27,
-            "maxMs": 0.36
+            "medianMs": 0.31,
+            "minMs": 0.3,
+            "maxMs": 0.33
           },
           "paintMs": {
-            "medianMs": 2.62,
-            "minMs": 2.37,
-            "maxMs": 3.04
+            "medianMs": 2.55,
+            "minMs": 2.47,
+            "maxMs": 2.6
           },
           "frames": {
             "medianMs": 5,
@@ -3206,40 +3910,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 673.35,
-            "minMs": 654.45,
-            "maxMs": 901.22
+            "medianMs": 693.66,
+            "minMs": 678.28,
+            "maxMs": 708.8
           }
         },
         "full-redraw": {
-          "medianMs": 160,
+          "medianMs": 174,
           "samplesMs": [
-            163,
-            159,
-            163,
-            160,
-            160
+            172,
+            174,
+            174
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 147.56,
-            "minMs": 140.31,
-            "maxMs": 156.76
+            "medianMs": 147.77,
+            "minMs": 145.16,
+            "maxMs": 148.45
           },
           "scriptMs": {
             "medianMs": 2.7,
-            "minMs": 2.65,
-            "maxMs": 2.84
+            "minMs": 2.69,
+            "maxMs": 2.72
           },
           "styleLayoutMs": {
-            "medianMs": 0.26,
-            "minMs": 0.21,
-            "maxMs": 0.29
+            "medianMs": 0.24,
+            "minMs": 0.23,
+            "maxMs": 0.25
           },
           "paintMs": {
-            "medianMs": 3.06,
-            "minMs": 2.84,
-            "maxMs": 3.36
+            "medianMs": 3.11,
+            "minMs": 3,
+            "maxMs": 3.21
           },
           "frames": {
             "medianMs": 5,
@@ -3247,40 +3949,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 141.38,
-            "minMs": 134.72,
-            "maxMs": 150.54
+            "medianMs": 141.77,
+            "minMs": 138.94,
+            "maxMs": 142.52
           }
         },
         "sgr-tokens": {
-          "medianMs": 76,
+          "medianMs": 90,
           "samplesMs": [
-            76,
-            77,
-            81,
-            76,
-            76
+            89,
+            90,
+            90
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 62.4,
-            "minMs": 60.39,
-            "maxMs": 69.57
+            "medianMs": 65.11,
+            "minMs": 64.91,
+            "maxMs": 65.14
           },
           "scriptMs": {
-            "medianMs": 4.76,
-            "minMs": 4.55,
-            "maxMs": 6.07
+            "medianMs": 4.74,
+            "minMs": 4.68,
+            "maxMs": 4.91
           },
           "styleLayoutMs": {
             "medianMs": 0.29,
-            "minMs": 0.28,
-            "maxMs": 0.34
+            "minMs": 0.29,
+            "maxMs": 0.39
           },
           "paintMs": {
-            "medianMs": 2.8,
-            "minMs": 2.57,
-            "maxMs": 3.1
+            "medianMs": 2.74,
+            "minMs": 2.73,
+            "maxMs": 2.92
           },
           "frames": {
             "medianMs": 5,
@@ -3288,40 +3988,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 54.76,
-            "minMs": 52.9,
-            "maxMs": 61.45
+            "medianMs": 57.18,
+            "minMs": 57.03,
+            "maxMs": 57.55
           }
         },
         "tui-session": {
-          "medianMs": 93,
+          "medianMs": 89,
           "samplesMs": [
             90,
-            93,
-            94,
-            93,
-            93
+            89,
+            89
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 70.98,
-            "minMs": 67.42,
-            "maxMs": 74.5
+            "medianMs": 71.34,
+            "minMs": 70.86,
+            "maxMs": 71.67
           },
           "scriptMs": {
-            "medianMs": 1.9,
-            "minMs": 1.69,
-            "maxMs": 2.04
+            "medianMs": 1.74,
+            "minMs": 1.73,
+            "maxMs": 1.81
           },
           "styleLayoutMs": {
             "medianMs": 0.22,
-            "minMs": 0.21,
-            "maxMs": 0.27
+            "minMs": 0.22,
+            "maxMs": 0.23
           },
           "paintMs": {
-            "medianMs": 0.74,
-            "minMs": 0.69,
-            "maxMs": 0.8
+            "medianMs": 0.79,
+            "minMs": 0.71,
+            "maxMs": 0.81
           },
           "frames": {
             "medianMs": 5,
@@ -3329,40 +4027,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 68.07,
-            "minMs": 64.7,
-            "maxMs": 71.56
+            "medianMs": 68.72,
+            "minMs": 67.87,
+            "maxMs": 68.86
           }
         },
         "unicode-truecolor": {
-          "medianMs": 213,
+          "medianMs": 208,
           "samplesMs": [
-            218,
-            223,
             213,
-            197,
-            209
+            208,
+            206
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 218.3,
-            "minMs": 205.55,
-            "maxMs": 223.01
+            "medianMs": 208.67,
+            "minMs": 207.88,
+            "maxMs": 211.28
           },
           "scriptMs": {
-            "medianMs": 16.58,
-            "minMs": 15.15,
-            "maxMs": 19.32
+            "medianMs": 15.05,
+            "minMs": 13.51,
+            "maxMs": 15.67
           },
           "styleLayoutMs": {
-            "medianMs": 0.34,
-            "minMs": 0.3,
-            "maxMs": 0.54
+            "medianMs": 0.29,
+            "minMs": 0.29,
+            "maxMs": 0.32
           },
           "paintMs": {
-            "medianMs": 5.66,
-            "minMs": 5.25,
-            "maxMs": 7.52
+            "medianMs": 5.41,
+            "minMs": 5.35,
+            "maxMs": 5.5
           },
           "frames": {
             "medianMs": 5,
@@ -3370,40 +4066,38 @@
             "maxMs": 5
           },
           "longestTaskMs": {
-            "medianMs": 185.2,
-            "minMs": 175.75,
-            "maxMs": 191.94
+            "medianMs": 180.6,
+            "minMs": 177.26,
+            "maxMs": 181.49
           }
         },
         "resize-reflow": {
-          "medianMs": 193,
+          "medianMs": 207,
           "samplesMs": [
-            197,
-            181,
-            197,
-            176,
-            193
+            208,
+            190,
+            207
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 160.63,
-            "minMs": 148.31,
-            "maxMs": 161.5
+            "medianMs": 167.45,
+            "minMs": 167.26,
+            "maxMs": 168.26
           },
           "scriptMs": {
-            "medianMs": 14.78,
-            "minMs": 12.6,
-            "maxMs": 15.53
+            "medianMs": 12.87,
+            "minMs": 12.35,
+            "maxMs": 13.13
           },
           "styleLayoutMs": {
-            "medianMs": 0.81,
-            "minMs": 0.73,
-            "maxMs": 0.82
+            "medianMs": 0.83,
+            "minMs": 0.82,
+            "maxMs": 0.85
           },
           "paintMs": {
-            "medianMs": 9.11,
-            "minMs": 8.84,
-            "maxMs": 9.38
+            "medianMs": 9.43,
+            "minMs": 9.28,
+            "maxMs": 9.62
           },
           "frames": {
             "medianMs": 15,
@@ -3411,40 +4105,38 @@
             "maxMs": 15
           },
           "longestTaskMs": {
-            "medianMs": 51,
-            "minMs": 49.49,
-            "maxMs": 53.49
+            "medianMs": 53.41,
+            "minMs": 52.67,
+            "maxMs": 54.16
           }
         },
         "paced-stream": {
-          "medianMs": 1043,
+          "medianMs": 1040,
           "samplesMs": [
-            1047,
-            1047,
-            1038,
-            1043,
-            1042
+            1040,
+            1039,
+            1040
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 226.66,
-            "minMs": 223.01,
-            "maxMs": 242.84
+            "medianMs": 221.34,
+            "minMs": 218.24,
+            "maxMs": 221.61
           },
           "scriptMs": {
-            "medianMs": 125.2,
-            "minMs": 121.98,
-            "maxMs": 130.66
+            "medianMs": 122.02,
+            "minMs": 120.06,
+            "maxMs": 122.33
           },
           "styleLayoutMs": {
             "medianMs": 2.29,
-            "minMs": 1.89,
-            "maxMs": 3.81
+            "minMs": 2.14,
+            "maxMs": 2.3
           },
           "paintMs": {
-            "medianMs": 65.46,
-            "minMs": 63.99,
-            "maxMs": 69.05
+            "medianMs": 62.23,
+            "minMs": 61.09,
+            "maxMs": 62.29
           },
           "frames": {
             "medianMs": 125,
@@ -3452,25 +4144,109 @@
             "maxMs": 125
           },
           "longestTaskMs": {
-            "medianMs": 13.39,
-            "minMs": 13.05,
-            "maxMs": 16.19
+            "medianMs": 14.02,
+            "minMs": 13.97,
+            "maxMs": 14.39
           },
           "p95FrameMs": 17.7,
-          "droppedFrames": 1
+          "droppedFrames": 0
+        },
+        "halfblock-60hz": {
+          "medianMs": 539,
+          "samplesMs": [
+            539,
+            539,
+            539
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 354.38,
+            "minMs": 345.36,
+            "maxMs": 359.56
+          },
+          "scriptMs": {
+            "medianMs": 181.17,
+            "minMs": 175.72,
+            "maxMs": 184.58
+          },
+          "styleLayoutMs": {
+            "medianMs": 0.53,
+            "minMs": 0.5,
+            "maxMs": 0.6
+          },
+          "paintMs": {
+            "medianMs": 67.68,
+            "minMs": 66.9,
+            "maxMs": 68.83
+          },
+          "frames": {
+            "medianMs": 65,
+            "minMs": 65,
+            "maxMs": 65
+          },
+          "longestTaskMs": {
+            "medianMs": 15.65,
+            "minMs": 15.42,
+            "maxMs": 16.2
+          },
+          "p95FrameMs": 18,
+          "droppedFrames": 0
+        },
+        "shader-60hz": {
+          "medianMs": 540,
+          "samplesMs": [
+            539,
+            540,
+            540
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 225.54,
+            "minMs": 224.72,
+            "maxMs": 229.34
+          },
+          "scriptMs": {
+            "medianMs": 101.19,
+            "minMs": 100.95,
+            "maxMs": 102.4
+          },
+          "styleLayoutMs": {
+            "medianMs": 0.57,
+            "minMs": 0.5,
+            "maxMs": 0.62
+          },
+          "paintMs": {
+            "medianMs": 58.65,
+            "minMs": 58.4,
+            "maxMs": 59.51
+          },
+          "frames": {
+            "medianMs": 65,
+            "minMs": 65,
+            "maxMs": 65
+          },
+          "longestTaskMs": {
+            "medianMs": 19.36,
+            "minMs": 18.93,
+            "maxMs": 20.19
+          },
+          "p95FrameMs": 17.6,
+          "droppedFrames": 0
         }
       },
       "traceOverheadPct": {
-        "scroll-flood": 0.9,
-        "full-redraw": 5.7,
-        "sgr-tokens": 13.6,
-        "tui-session": -4.2,
-        "unicode-truecolor": 2.5,
-        "resize-reflow": -2.9,
-        "paced-stream": -0.5
+        "scroll-flood": -3.3,
+        "full-redraw": -4.8,
+        "sgr-tokens": -6.4,
+        "tui-session": 10.4,
+        "unicode-truecolor": 2.4,
+        "resize-reflow": -3.4,
+        "paced-stream": -0.9,
+        "halfblock-60hz": -1.1,
+        "shader-60hz": -1.5
       },
       "mountMs": 8,
-      "heapMB": 104,
+      "heapMB": 127,
       "gzipBytes": 16414,
       "textInDom": false,
       "canvas": true,
@@ -3484,75 +4260,32 @@
       "grid": "120x40",
       "timings": {
         "scroll-flood": {
-          "medianMs": 249,
-          "samplesMs": [
-            250,
-            249,
-            249,
-            250,
-            233
-          ],
-          "failures": 0,
-          "cpuMs": {
-            "medianMs": 221.98,
-            "minMs": 216.75,
-            "maxMs": 235.42
-          },
-          "scriptMs": {
-            "medianMs": 1.09,
-            "minMs": 0.98,
-            "maxMs": 1.14
-          },
-          "styleLayoutMs": {
-            "medianMs": 1.01,
-            "minMs": 0.92,
-            "maxMs": 1.08
-          },
-          "paintMs": {
-            "medianMs": 1.07,
-            "minMs": 0.99,
-            "maxMs": 1.18
-          },
-          "frames": {
-            "medianMs": 4,
-            "minMs": 4,
-            "maxMs": 4
-          },
-          "longestTaskMs": {
-            "medianMs": 219.75,
-            "minMs": 214.75,
-            "maxMs": 233.14
-          }
-        },
-        "full-redraw": {
           "medianMs": 250,
           "samplesMs": [
             250,
             250,
-            250,
-            234,
-            251
+            249
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 217.51,
-            "minMs": 206.77,
-            "maxMs": 242.13
+            "medianMs": 224.27,
+            "minMs": 222.66,
+            "maxMs": 238.49
           },
           "scriptMs": {
-            "medianMs": 0.33,
-            "minMs": 0.33,
-            "maxMs": 0.54
+            "medianMs": 1.2,
+            "minMs": 1.08,
+            "maxMs": 1.25
           },
           "styleLayoutMs": {
-            "medianMs": 0.56,
-            "minMs": 0.53,
-            "maxMs": 0.79
+            "medianMs": 1.08,
+            "minMs": 1.05,
+            "maxMs": 1.11
           },
           "paintMs": {
-            "medianMs": 0.77,
-            "minMs": 0.7,
-            "maxMs": 1.05
+            "medianMs": 1.26,
+            "minMs": 1.12,
+            "maxMs": 1.31
           },
           "frames": {
             "medianMs": 4,
@@ -3560,122 +4293,77 @@
             "maxMs": 4
           },
           "longestTaskMs": {
-            "medianMs": 216.55,
-            "minMs": 205.72,
-            "maxMs": 240.55
+            "medianMs": 222.05,
+            "minMs": 220.18,
+            "maxMs": 235.84
+          }
+        },
+        "full-redraw": {
+          "medianMs": 249,
+          "samplesMs": [
+            267,
+            249,
+            249
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 225.64,
+            "minMs": 223.71,
+            "maxMs": 230.75
+          },
+          "scriptMs": {
+            "medianMs": 0.39,
+            "minMs": 0.36,
+            "maxMs": 0.41
+          },
+          "styleLayoutMs": {
+            "medianMs": 0.6,
+            "minMs": 0.59,
+            "maxMs": 0.61
+          },
+          "paintMs": {
+            "medianMs": 0.76,
+            "minMs": 0.74,
+            "maxMs": 0.78
+          },
+          "frames": {
+            "medianMs": 4,
+            "minMs": 4,
+            "maxMs": 4
+          },
+          "longestTaskMs": {
+            "medianMs": 224.55,
+            "minMs": 222.63,
+            "maxMs": 229.82
           }
         },
         "sgr-tokens": {
           "medianMs": 383,
           "samplesMs": [
             383,
-            384,
             383,
-            367,
-            383
+            384
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 367.55,
-            "minMs": 350.36,
-            "maxMs": 374.69
+            "medianMs": 369.54,
+            "minMs": 367.9,
+            "maxMs": 372.09
           },
           "scriptMs": {
-            "medianMs": 5.22,
-            "minMs": 4.97,
-            "maxMs": 5.36
-          },
-          "styleLayoutMs": {
-            "medianMs": 6.35,
-            "minMs": 6.05,
-            "maxMs": 6.44
-          },
-          "paintMs": {
-            "medianMs": 9.07,
-            "minMs": 8.2,
-            "maxMs": 9.29
-          },
-          "frames": {
-            "medianMs": 4,
-            "minMs": 4,
-            "maxMs": 4
-          },
-          "longestTaskMs": {
-            "medianMs": 356.97,
-            "minMs": 340.74,
-            "maxMs": 364.13
-          }
-        },
-        "tui-session": {
-          "medianMs": 783,
-          "samplesMs": [
-            784,
-            783,
-            800,
-            733,
-            734
-          ],
-          "failures": 0,
-          "cpuMs": {
-            "medianMs": 690.07,
-            "minMs": 676.24,
-            "maxMs": 807.91
-          },
-          "scriptMs": {
-            "medianMs": 0.58,
-            "minMs": 0.53,
-            "maxMs": 0.82
-          },
-          "styleLayoutMs": {
-            "medianMs": 0.59,
-            "minMs": 0.53,
-            "maxMs": 0.79
-          },
-          "paintMs": {
-            "medianMs": 0.64,
-            "minMs": 0.61,
-            "maxMs": 0.88
-          },
-          "frames": {
-            "medianMs": 4,
-            "minMs": 4,
-            "maxMs": 4
-          },
-          "longestTaskMs": {
-            "medianMs": 687.51,
-            "minMs": 674.08,
-            "maxMs": 800.71
-          }
-        },
-        "unicode-truecolor": {
-          "medianMs": 1100,
-          "samplesMs": [
-            1133,
-            1149,
-            1100,
-            1083,
-            1067
-          ],
-          "failures": 0,
-          "cpuMs": {
-            "medianMs": 1085.02,
-            "minMs": 1056.39,
-            "maxMs": 1133.86
-          },
-          "scriptMs": {
-            "medianMs": 4.17,
-            "minMs": 3.8,
+            "medianMs": 5.37,
+            "minMs": 5.33,
             "maxMs": 5.84
           },
           "styleLayoutMs": {
-            "medianMs": 12.76,
-            "minMs": 11.81,
-            "maxMs": 14.45
+            "medianMs": 6.5,
+            "minMs": 6.45,
+            "maxMs": 6.99
           },
           "paintMs": {
-            "medianMs": 5.36,
-            "minMs": 4.82,
-            "maxMs": 6.13
+            "medianMs": 9.57,
+            "minMs": 9.22,
+            "maxMs": 10.12
           },
           "frames": {
             "medianMs": 4,
@@ -3683,40 +4371,116 @@
             "maxMs": 4
           },
           "longestTaskMs": {
-            "medianMs": 1070.4,
-            "minMs": 1038.14,
-            "maxMs": 1118.06
+            "medianMs": 358.76,
+            "minMs": 357.47,
+            "maxMs": 360.3
+          }
+        },
+        "tui-session": {
+          "medianMs": 767,
+          "samplesMs": [
+            766,
+            767,
+            767
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 736.5,
+            "minMs": 724.15,
+            "maxMs": 741.13
+          },
+          "scriptMs": {
+            "medianMs": 0.69,
+            "minMs": 0.62,
+            "maxMs": 0.76
+          },
+          "styleLayoutMs": {
+            "medianMs": 0.64,
+            "minMs": 0.58,
+            "maxMs": 0.67
+          },
+          "paintMs": {
+            "medianMs": 0.62,
+            "minMs": 0.52,
+            "maxMs": 0.7
+          },
+          "frames": {
+            "medianMs": 4,
+            "minMs": 4,
+            "maxMs": 4
+          },
+          "longestTaskMs": {
+            "medianMs": 730.48,
+            "minMs": 718.06,
+            "maxMs": 735.48
+          }
+        },
+        "unicode-truecolor": {
+          "medianMs": 1134,
+          "samplesMs": [
+            1166,
+            1134,
+            1117
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 1099.48,
+            "minMs": 1092.45,
+            "maxMs": 1183.22
+          },
+          "scriptMs": {
+            "medianMs": 4.36,
+            "minMs": 4.1,
+            "maxMs": 4.65
+          },
+          "styleLayoutMs": {
+            "medianMs": 13.12,
+            "minMs": 12.16,
+            "maxMs": 14.06
+          },
+          "paintMs": {
+            "medianMs": 5.43,
+            "minMs": 5.33,
+            "maxMs": 6.17
+          },
+          "frames": {
+            "medianMs": 4,
+            "minMs": 4,
+            "maxMs": 4
+          },
+          "longestTaskMs": {
+            "medianMs": 1078.66,
+            "minMs": 1074.49,
+            "maxMs": 1166.07
           }
         },
         "resize-reflow": {
-          "medianMs": 133,
+          "medianMs": 134,
           "samplesMs": [
             134,
-            133,
-            133,
-            133,
+            134,
             133
           ],
           "failures": 0,
           "cpuMs": {
             "medianMs": 20.71,
-            "minMs": 19.67,
-            "maxMs": 22.82
+            "minMs": 20.5,
+            "maxMs": 20.73
           },
           "scriptMs": {
-            "medianMs": 2.45,
-            "minMs": 2.16,
-            "maxMs": 2.79
+            "medianMs": 2.34,
+            "minMs": 2.22,
+            "maxMs": 2.42
           },
           "styleLayoutMs": {
-            "medianMs": 2.01,
-            "minMs": 1.79,
-            "maxMs": 2.59
+            "medianMs": 1.92,
+            "minMs": 1.81,
+            "maxMs": 1.96
           },
           "paintMs": {
-            "medianMs": 2.71,
-            "minMs": 2.61,
-            "maxMs": 3.54
+            "medianMs": 2.74,
+            "minMs": 2.66,
+            "maxMs": 2.76
           },
           "frames": {
             "medianMs": 9,
@@ -3724,40 +4488,38 @@
             "maxMs": 9
           },
           "longestTaskMs": {
-            "medianMs": 14.21,
-            "minMs": 13.63,
-            "maxMs": 14.94
+            "medianMs": 14.26,
+            "minMs": 14.23,
+            "maxMs": 14.41
           }
         },
         "paced-stream": {
           "medianMs": 1050,
           "samplesMs": [
             1050,
-            1051,
             1050,
-            1050,
-            1050
+            1049
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 263.6,
-            "minMs": 254.02,
-            "maxMs": 302.79
+            "medianMs": 258.13,
+            "minMs": 255.71,
+            "maxMs": 285.31
           },
           "scriptMs": {
-            "medianMs": 92.69,
-            "minMs": 87,
-            "maxMs": 107.08
+            "medianMs": 89.14,
+            "minMs": 86.5,
+            "maxMs": 100.32
           },
           "styleLayoutMs": {
-            "medianMs": 85.94,
-            "minMs": 82.07,
-            "maxMs": 96.98
+            "medianMs": 82.71,
+            "minMs": 80.49,
+            "maxMs": 91.87
           },
           "paintMs": {
-            "medianMs": 78.22,
-            "minMs": 75.03,
-            "maxMs": 89.67
+            "medianMs": 75.4,
+            "minMs": 74.73,
+            "maxMs": 81.66
           },
           "frames": {
             "medianMs": 64,
@@ -3765,25 +4527,109 @@
             "maxMs": 64
           },
           "longestTaskMs": {
-            "medianMs": 16.58,
-            "minMs": 15.15,
-            "maxMs": 17.4
+            "medianMs": 16.63,
+            "minMs": 16.36,
+            "maxMs": 16.99
           },
-          "p95FrameMs": 17.4,
+          "p95FrameMs": 17.5,
           "droppedFrames": 0
+        },
+        "halfblock-60hz": {
+          "medianMs": 3233,
+          "samplesMs": [
+            3233,
+            3300,
+            3231
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 3297.35,
+            "minMs": 3203.28,
+            "maxMs": 3327.76
+          },
+          "scriptMs": {
+            "medianMs": 11.35,
+            "minMs": 11.1,
+            "maxMs": 11.61
+          },
+          "styleLayoutMs": {
+            "medianMs": 363.93,
+            "minMs": 345.06,
+            "maxMs": 366.93
+          },
+          "paintMs": {
+            "medianMs": 460.1,
+            "minMs": 439.63,
+            "maxMs": 460.85
+          },
+          "frames": {
+            "medianMs": 34,
+            "minMs": 34,
+            "maxMs": 34
+          },
+          "longestTaskMs": {
+            "medianMs": 135,
+            "minMs": 126.43,
+            "maxMs": 137.78
+          },
+          "p95FrameMs": 119.4,
+          "droppedFrames": 30
+        },
+        "shader-60hz": {
+          "medianMs": 1900,
+          "samplesMs": [
+            1933,
+            1899,
+            1900
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 1911.76,
+            "minMs": 1891.29,
+            "maxMs": 1917.25
+          },
+          "scriptMs": {
+            "medianMs": 8.22,
+            "minMs": 8.14,
+            "maxMs": 8.61
+          },
+          "styleLayoutMs": {
+            "medianMs": 163.62,
+            "minMs": 159.31,
+            "maxMs": 166.87
+          },
+          "paintMs": {
+            "medianMs": 194.54,
+            "minMs": 193.26,
+            "maxMs": 195.86
+          },
+          "frames": {
+            "medianMs": 34,
+            "minMs": 34,
+            "maxMs": 34
+          },
+          "longestTaskMs": {
+            "medianMs": 66.36,
+            "minMs": 64.98,
+            "maxMs": 66.39
+          },
+          "p95FrameMs": 65.5,
+          "droppedFrames": 30
         }
       },
       "traceOverheadPct": {
-        "scroll-flood": 0,
-        "full-redraw": -0.4,
-        "sgr-tokens": -0.2,
-        "tui-session": -8.4,
-        "unicode-truecolor": 0,
+        "scroll-flood": 0.2,
+        "full-redraw": 0.4,
+        "sgr-tokens": 0.1,
+        "tui-session": -2.1,
+        "unicode-truecolor": -3,
         "resize-reflow": -0.1,
-        "paced-stream": 0
+        "paced-stream": 0.1,
+        "halfblock-60hz": 3.1,
+        "shader-60hz": 2.6
       },
-      "mountMs": 49,
-      "heapMB": 59,
+      "mountMs": 48,
+      "heapMB": 82,
       "gzipBytes": 81528,
       "textInDom": false,
       "canvas": false,
@@ -3800,31 +4646,29 @@
           "medianMs": 317,
           "samplesMs": [
             317,
-            317,
-            317,
-            317,
+            316,
             317
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 285.78,
-            "minMs": 277.94,
-            "maxMs": 294.78
+            "medianMs": 304.06,
+            "minMs": 292.82,
+            "maxMs": 307.68
           },
           "scriptMs": {
-            "medianMs": 0.87,
-            "minMs": 0.72,
+            "medianMs": 0.94,
+            "minMs": 0.93,
             "maxMs": 0.97
           },
           "styleLayoutMs": {
-            "medianMs": 0.93,
-            "minMs": 0.77,
-            "maxMs": 0.99
+            "medianMs": 0.95,
+            "minMs": 0.95,
+            "maxMs": 1.01
           },
           "paintMs": {
-            "medianMs": 0.94,
-            "minMs": 0.86,
-            "maxMs": 1.03
+            "medianMs": 1.07,
+            "minMs": 1.06,
+            "maxMs": 1.13
           },
           "frames": {
             "medianMs": 4,
@@ -3832,40 +4676,38 @@
             "maxMs": 4
           },
           "longestTaskMs": {
-            "medianMs": 283.9,
-            "minMs": 276,
-            "maxMs": 292.57
+            "medianMs": 301.44,
+            "minMs": 290.51,
+            "maxMs": 305.07
           }
         },
         "full-redraw": {
           "medianMs": 300,
           "samplesMs": [
-            299,
             300,
-            300,
-            300,
-            283
+            301,
+            300
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 264.09,
-            "minMs": 256.79,
-            "maxMs": 295.03
+            "medianMs": 278.64,
+            "minMs": 275.76,
+            "maxMs": 279.49
           },
           "scriptMs": {
-            "medianMs": 0.23,
-            "minMs": 0.21,
-            "maxMs": 0.28
+            "medianMs": 0.24,
+            "minMs": 0.23,
+            "maxMs": 0.25
           },
           "styleLayoutMs": {
             "medianMs": 0.46,
-            "minMs": 0.4,
-            "maxMs": 0.55
+            "minMs": 0.44,
+            "maxMs": 0.46
           },
           "paintMs": {
-            "medianMs": 0.65,
-            "minMs": 0.59,
-            "maxMs": 0.77
+            "medianMs": 0.68,
+            "minMs": 0.67,
+            "maxMs": 0.69
           },
           "frames": {
             "medianMs": 4,
@@ -3873,40 +4715,38 @@
             "maxMs": 4
           },
           "longestTaskMs": {
-            "medianMs": 263.29,
-            "minMs": 256,
-            "maxMs": 293.54
+            "medianMs": 277.56,
+            "minMs": 274.6,
+            "maxMs": 278.64
           }
         },
         "sgr-tokens": {
           "medianMs": 383,
           "samplesMs": [
             383,
-            383,
-            382,
-            400,
-            400
+            367,
+            383
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 356.23,
-            "minMs": 345.15,
-            "maxMs": 400.16
+            "medianMs": 370.51,
+            "minMs": 364.42,
+            "maxMs": 405.12
           },
           "scriptMs": {
-            "medianMs": 4.09,
-            "minMs": 3.71,
-            "maxMs": 5.95
+            "medianMs": 4.19,
+            "minMs": 4.01,
+            "maxMs": 6.44
           },
           "styleLayoutMs": {
-            "medianMs": 5.95,
-            "minMs": 5.57,
-            "maxMs": 8.96
+            "medianMs": 6.19,
+            "minMs": 6.07,
+            "maxMs": 9.21
           },
           "paintMs": {
-            "medianMs": 6.89,
-            "minMs": 6.79,
-            "maxMs": 10.39
+            "medianMs": 7.23,
+            "minMs": 7.07,
+            "maxMs": 10.36
           },
           "frames": {
             "medianMs": 4,
@@ -3914,40 +4754,38 @@
             "maxMs": 4
           },
           "longestTaskMs": {
-            "medianMs": 348.13,
-            "minMs": 337.39,
-            "maxMs": 388.14
+            "medianMs": 361.76,
+            "minMs": 356.31,
+            "maxMs": 392.67
           }
         },
         "tui-session": {
-          "medianMs": 516,
+          "medianMs": 517,
           "samplesMs": [
-            516,
             517,
-            517,
-            483,
-            483
+            500,
+            517
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 461.39,
-            "minMs": 450.16,
-            "maxMs": 525.88
+            "medianMs": 480.55,
+            "minMs": 472.97,
+            "maxMs": 480.85
           },
           "scriptMs": {
-            "medianMs": 0.47,
-            "minMs": 0.42,
-            "maxMs": 0.5
+            "medianMs": 0.41,
+            "minMs": 0.3,
+            "maxMs": 0.45
           },
           "styleLayoutMs": {
-            "medianMs": 0.48,
+            "medianMs": 0.46,
             "minMs": 0.43,
-            "maxMs": 0.53
+            "maxMs": 0.48
           },
           "paintMs": {
-            "medianMs": 0.6,
-            "minMs": 0.52,
-            "maxMs": 0.84
+            "medianMs": 0.55,
+            "minMs": 0.53,
+            "maxMs": 0.63
           },
           "frames": {
             "medianMs": 4,
@@ -3955,40 +4793,38 @@
             "maxMs": 4
           },
           "longestTaskMs": {
-            "medianMs": 460.04,
-            "minMs": 448.57,
-            "maxMs": 524.38
+            "medianMs": 479.31,
+            "minMs": 472.08,
+            "maxMs": 479.77
           }
         },
         "unicode-truecolor": {
           "medianMs": 750,
           "samplesMs": [
-            766,
-            750,
-            750,
-            717,
-            733
+            733,
+            767,
+            750
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 723.82,
-            "minMs": 694.07,
-            "maxMs": 772.34
+            "medianMs": 738.19,
+            "minMs": 729.76,
+            "maxMs": 744.14
           },
           "scriptMs": {
-            "medianMs": 3.08,
-            "minMs": 3,
-            "maxMs": 4.53
+            "medianMs": 3.47,
+            "minMs": 3.07,
+            "maxMs": 3.49
           },
           "styleLayoutMs": {
-            "medianMs": 12.21,
-            "minMs": 10.66,
-            "maxMs": 13.52
+            "medianMs": 12.59,
+            "minMs": 11.69,
+            "maxMs": 12.63
           },
           "paintMs": {
             "medianMs": 4.3,
-            "minMs": 3.93,
-            "maxMs": 4.91
+            "minMs": 4.24,
+            "maxMs": 4.38
           },
           "frames": {
             "medianMs": 4,
@@ -3996,40 +4832,38 @@
             "maxMs": 4
           },
           "longestTaskMs": {
-            "medianMs": 717.89,
-            "minMs": 688.38,
-            "maxMs": 756.21
+            "medianMs": 724.92,
+            "minMs": 716.7,
+            "maxMs": 730.32
           }
         },
         "resize-reflow": {
-          "medianMs": 133,
+          "medianMs": 134,
           "samplesMs": [
-            133,
-            133,
-            133,
-            133,
-            135
+            134,
+            134,
+            133
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 22.76,
-            "minMs": 22.41,
-            "maxMs": 23.72
+            "medianMs": 24.1,
+            "minMs": 23.73,
+            "maxMs": 24.21
           },
           "scriptMs": {
-            "medianMs": 1.71,
-            "minMs": 1.62,
-            "maxMs": 1.79
+            "medianMs": 1.72,
+            "minMs": 1.69,
+            "maxMs": 1.78
           },
           "styleLayoutMs": {
             "medianMs": 1.54,
-            "minMs": 1.49,
-            "maxMs": 1.6
+            "minMs": 1.52,
+            "maxMs": 1.57
           },
           "paintMs": {
-            "medianMs": 2.24,
-            "minMs": 2.2,
-            "maxMs": 2.48
+            "medianMs": 2.34,
+            "minMs": 2.3,
+            "maxMs": 2.35
           },
           "frames": {
             "medianMs": 9,
@@ -4037,40 +4871,38 @@
             "maxMs": 9
           },
           "longestTaskMs": {
-            "medianMs": 17.55,
-            "minMs": 17.38,
-            "maxMs": 18.19
+            "medianMs": 18.74,
+            "minMs": 18.31,
+            "maxMs": 18.83
           }
         },
         "paced-stream": {
           "medianMs": 1050,
           "samplesMs": [
+            1051,
             1050,
-            1050,
-            1050,
-            1050,
-            1051
+            1050
           ],
           "failures": 0,
           "cpuMs": {
-            "medianMs": 198.11,
-            "minMs": 193.18,
-            "maxMs": 241.44
+            "medianMs": 188.44,
+            "minMs": 185.9,
+            "maxMs": 192.87
           },
           "scriptMs": {
-            "medianMs": 82.12,
-            "minMs": 81.14,
-            "maxMs": 99.29
+            "medianMs": 77.12,
+            "minMs": 77.04,
+            "maxMs": 77.77
           },
           "styleLayoutMs": {
-            "medianMs": 74.67,
-            "minMs": 74.27,
-            "maxMs": 87.44
+            "medianMs": 70.48,
+            "minMs": 70.3,
+            "maxMs": 71.74
           },
           "paintMs": {
-            "medianMs": 64.86,
-            "minMs": 62.98,
-            "maxMs": 79.38
+            "medianMs": 63.15,
+            "minMs": 61.32,
+            "maxMs": 64.05
           },
           "frames": {
             "medianMs": 64,
@@ -4078,25 +4910,109 @@
             "maxMs": 64
           },
           "longestTaskMs": {
-            "medianMs": 10.23,
-            "minMs": 10.07,
-            "maxMs": 11.02
+            "medianMs": 10.56,
+            "minMs": 10.53,
+            "maxMs": 10.68
           },
-          "p95FrameMs": 16.9,
+          "p95FrameMs": 17.6,
           "droppedFrames": 0
+        },
+        "halfblock-60hz": {
+          "medianMs": 2184,
+          "samplesMs": [
+            2184,
+            2200,
+            2183
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 2164.64,
+            "minMs": 2113.96,
+            "maxMs": 2271.17
+          },
+          "scriptMs": {
+            "medianMs": 9.4,
+            "minMs": 6.12,
+            "maxMs": 10.24
+          },
+          "styleLayoutMs": {
+            "medianMs": 220.4,
+            "minMs": 208.76,
+            "maxMs": 241.14
+          },
+          "paintMs": {
+            "medianMs": 309.22,
+            "minMs": 300.11,
+            "maxMs": 332.43
+          },
+          "frames": {
+            "medianMs": 34,
+            "minMs": 34,
+            "maxMs": 34
+          },
+          "longestTaskMs": {
+            "medianMs": 89.88,
+            "minMs": 85.48,
+            "maxMs": 110.48
+          },
+          "p95FrameMs": 85.8,
+          "droppedFrames": 30
+        },
+        "shader-60hz": {
+          "medianMs": 1383,
+          "samplesMs": [
+            1367,
+            1384,
+            1383
+          ],
+          "failures": 0,
+          "cpuMs": {
+            "medianMs": 1357.87,
+            "minMs": 1351.85,
+            "maxMs": 1362.02
+          },
+          "scriptMs": {
+            "medianMs": 4.49,
+            "minMs": 4.35,
+            "maxMs": 6.96
+          },
+          "styleLayoutMs": {
+            "medianMs": 152.72,
+            "minMs": 150.96,
+            "maxMs": 154.51
+          },
+          "paintMs": {
+            "medianMs": 188.15,
+            "minMs": 187.35,
+            "maxMs": 190.93
+          },
+          "frames": {
+            "medianMs": 34,
+            "minMs": 34,
+            "maxMs": 34
+          },
+          "longestTaskMs": {
+            "medianMs": 47.38,
+            "minMs": 46.28,
+            "maxMs": 47.48
+          },
+          "p95FrameMs": 46.9,
+          "droppedFrames": 30
         }
       },
       "traceOverheadPct": {
-        "scroll-flood": -0.2,
-        "full-redraw": -5.5,
-        "sgr-tokens": -4.4,
-        "tui-session": -6.2,
-        "unicode-truecolor": 0.1,
-        "resize-reflow": 0.3,
-        "paced-stream": 0
+        "scroll-flood": 5.2,
+        "full-redraw": -0.2,
+        "sgr-tokens": 0,
+        "tui-session": -3.3,
+        "unicode-truecolor": -0.1,
+        "resize-reflow": -0.2,
+        "paced-stream": 0,
+        "halfblock-60hz": 0.8,
+        "shader-60hz": 1.2
       },
       "mountMs": 64,
-      "heapMB": 59,
+      "heapMB": 82,
       "gzipBytes": 143092,
       "textInDom": false,
       "canvas": false,

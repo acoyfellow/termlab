@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T18:38:42.884Z",
+  "generatedAt": "2026-12-06T17:07:46.128Z",
   "browser": "Google Chrome for Testing 159.0.8154.6",
   "cases": [
     {
@@ -114,7 +114,7 @@
   "terminals": [
     {
       "id": "cloudterm",
-      "version": "0.0.17",
+      "version": "0.0.19",
       "passed": 18,
       "tested": 18,
       "total": 18,
