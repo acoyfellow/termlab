@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-14T07:45:57.710Z",
+  "replicateRun": "2026-12-14T07:55:41.398Z",
+  "commit": "7f33b770ee5dbe8d08efad9965535aff8bea55e3",
+  "receipt": "https://github.com/acoyfellow/cloudterm/blob/7f33b770ee5dbe8d08efad9965535aff8bea55e3/core/phase3.jsonl",
+  "workload": "Headless engine, 2,000 wrapped source lines, five viewport resizes. Times are seven-round medians.",
+  "tests": { "original": { "pass": 259, "fail": 0, "exitCode": 0 }, "phase3": { "pass": 259, "fail": 0, "exitCode": 0 } },
+  "arms": [
+    { "id": "js", "label": "Original JS", "rows": 32006, "explicit": 120091, "bytes": 15075600, "copies": [3015120,3015120,3015120,3015120,3015120], "singleWall": 5.799916, "singleTotalCpu": 9.668, "manyWall": 773.303, "manyCpu": 1069.977, "manyResident": 248545280 },
+    { "id": "reflow", "label": "Phase 1 · logical/visual split", "rows": 10006, "explicit": 66086, "bytes": 1507560, "copies": [1507560,0,0,0,0], "singleWall": 3.986875, "singleTotalCpu": 9.887, "manyWall": 454.330959, "manyCpu": 570.247, "manyResident": 254787584 },
+    { "id": "ingest", "label": "Phase 2 · storage at ingest", "rows": 10006, "explicit": 66095, "bytes": 0, "copies": [0,0,0,0,0], "singleWall": 3.915917, "singleTotalCpu": 10.677, "manyWall": 339.073708, "manyCpu": 367.964, "manyResident": 566673408 },
+    { "id": "segments", "label": "Phase 3 · segmented storage", "rows": 8006, "explicit": 16092, "bytes": 0, "copies": [0,0,0,0,0], "singleWall": 3.423084, "singleTotalCpu": 8.959, "manyWall": 305.803, "manyCpu": 358.43, "manyResident": 286375936 }
+  ]
+}

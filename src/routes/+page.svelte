@@ -2,6 +2,7 @@
   import TerminalCell from '$lib/TerminalCell.svelte';
   import BenchMatrix from '$lib/BenchMatrix.svelte';
   import BenchResults from '$lib/BenchResults.svelte';
+  import CloudtermCoreResults from '$lib/CloudtermCoreResults.svelte';
   import GlobalControls from '$lib/GlobalControls.svelte';
   import { ADAPTERS } from '$lib/adapters';
   import { FakeShell } from '$lib/fake-shell';
@@ -19,6 +20,8 @@
   </header>
 
   <BenchResults />
+
+  <CloudtermCoreResults />
 
   <section class="live" aria-labelledby="live-title">
     <h2 id="live-title"><span>10</span> Live comparison</h2>
